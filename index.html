@@ -218,7 +218,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
   if(/ship|shipping|delivery|export|country/.test(s))return 'We welcome international trade enquiries. Please share your destination country and estimated order quantity so our team can discuss suitable shipping and order arrangements.';
   if(/contact|email|whatsapp|phone|human|person|team/.test(s))return 'Please use the Contact section on this website to reach our team. The business email and phone details will appear there once verified contact information has been added.';
   if(/where|location|sialkot/.test(s))return 'Niche Atelier Shears is based in Sialkot, Pakistan.';
-  return 'Thanks for your question. I can help with product details, wholesale, OEM and private-label enquiries. For a precise answer, please share your product requirements and contact our team through the Contact section.';
+  return 'I’m sorry, but I’m here to assist you with the Niche Atelier Shears website and our scissors, products, wholesale, OEM and private-label services, as well as business enquiries. I may not be able to help with unrelated topics. Is there anything about our website or products I can help you with?';
  }
  function send(q){const clean=q.trim();if(!clean)return;add(clean,'user');add(answer(clean),'bot');}
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value);input.value='';});
