@@ -197,15 +197,15 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
 .na-robot-figure{position:relative;width:61px;height:67px;overflow:visible;animation:naRobotFloat 4.5s ease-in-out infinite}
 .na-robot-aura{position:absolute;width:52px;height:52px;border-radius:50%;left:10px;top:9px;background:#d8b36b20;filter:blur(13px);animation:naAura 3.2s ease-in-out infinite;pointer-events:none}
 .na-robot-label{position:absolute;right:0;top:-5px;font-size:7px;font-weight:700;letter-spacing:1.2px;color:#101117;background:#e4c27f;padding:4px 7px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 10px #0008}
-.na-chat-panel{width:min(350px,calc(100vw - 32px));height:min(440px,calc(100dvh - 116px));min-height:300px;max-height:calc(100dvh - 104px);background:#101117;border:1px solid #9e7a42;border-radius:16px;box-shadow:0 18px 65px #000c;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
+.na-chat-panel{width:min(430px,calc(100vw - 32px));height:min(620px,calc(100dvh - 116px));min-height:min(420px,calc(100dvh - 116px));max-height:calc(100dvh - 104px);background:#101117;border:1px solid #9e7a42;border-radius:16px;box-shadow:0 18px 65px #000c;overflow:hidden;display:flex;flex-direction:column;isolation:isolate}
 .na-chat-panel[hidden]{display:none}
 .na-chat-head{flex:0 0 auto;min-height:54px;display:flex;justify-content:space-between;align-items:center;padding:9px 15px;background:linear-gradient(120deg,#292116,#14151d);border-bottom:1px solid #4b3b24}
 .na-chat-head strong{display:inline-block;color:#f0d9ad;font:17px Georgia,serif;line-height:1.2}.na-chat-head small{display:block;color:#b8b2a8;font-size:11px;line-height:1.35;margin-top:2px}
 .na-online-dot{display:inline-block;width:7px;height:7px;background:#70e5a4;border-radius:50%;margin-right:8px;box-shadow:0 0 9px #70e5a4}
 .na-chat-head>button{flex:0 0 34px;width:34px;height:34px;border:1px solid #665333;border-radius:50%;background:#171820;color:#f0d49a;font-size:22px;line-height:1;cursor:pointer}
 .na-voice-row{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:7px 13px;background:#171820;border-bottom:1px solid #302b32;color:#bdb5aa;font-size:11px}.na-voice-row button{border:1px solid #8f7040;border-radius:16px;padding:5px 10px;background:#292116;color:#f0d9ad;font-size:11px;cursor:pointer}.na-voice-row button[aria-pressed="false"]{border-color:#555;background:#20212a;color:#c1bbc2}
-.na-chat-body{padding:14px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
-.na-message{max-width:94%;padding:12px 14px;border-radius:11px;margin:0 0 12px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.na-chat-body{padding:18px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:stretch;scroll-behavior:smooth;scrollbar-gutter:stable}
+.na-message{width:fit-content;max-width:96%;padding:14px 16px;border-radius:11px;margin:0 0 14px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;flex:0 0 auto}
 .na-message.bot{background:#20212a;border:1px solid #39343a;color:#e9e4da;border-top-left-radius:3px}
 .na-message.user{background:#4a3921;color:#fff0d0;margin-left:auto;border-top-right-radius:3px}
 .na-quick-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -218,7 +218,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
 .na-chat-foot{flex:0 0 auto;text-align:center;padding:9px 12px 11px;color:#b4adb2;background:#101117;border-top:1px solid #292630;font-size:11px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
 @keyframes naRobotFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
 @keyframes naAura{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
-@media(max-width:600px){.na-assistant{right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:8px}.na-robot-launcher{width:62px;height:62px}.na-robot-figure{width:53px;height:58px}.na-chat-panel{width:min(390px,calc(100vw - 24px));height:min(480px,calc(100dvh - 88px));min-height:300px;max-height:calc(100dvh - 84px);border-radius:14px}.na-chat-head{min-height:52px;padding:8px 12px}.na-chat-body{padding:12px}.na-chat-foot{font-size:11px;padding:8px 10px 10px}} 
+@media(max-width:600px){.na-assistant{right:12px;bottom:max(12px,env(safe-area-inset-bottom));gap:8px}.na-robot-launcher{width:62px;height:62px}.na-robot-figure{width:53px;height:58px}.na-chat-panel{width:min(430px,calc(100vw - 24px));height:min(620px,calc(100dvh - 92px));min-height:min(390px,calc(100dvh - 92px));max-height:calc(100dvh - 84px);border-radius:14px}.na-chat-head{min-height:56px;padding:10px 14px}.na-chat-body{padding:16px}.na-message{font-size:14px;line-height:1.7;padding:13px 15px}.na-chat-foot{font-size:11px;padding:8px 10px 10px}} 
 @media(max-width:360px){.na-chat-panel{width:calc(100vw - 20px)}.na-chat-head{padding:13px}.na-chat-body{padding:12px}.na-chat-form{padding:10px}}
 @media(prefers-reduced-motion:reduce){.na-robot-figure,.na-robot-aura{animation:none}}
 </style>
@@ -253,7 +253,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
  const shut=()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');if(voiceSupported)window.speechSynthesis.cancel();launcher.focus()};
  launcher.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut();});
- function add(text,who){const el=document.createElement('div');el.className='na-message '+who;el.textContent=text;body.appendChild(el);body.scrollTop=body.scrollHeight;if(who==='bot')speak(text);}
+ function add(text,who){const el=document.createElement('div');el.className='na-message '+who;el.textContent=text;body.appendChild(el);requestAnimationFrame(()=>{body.scrollTo({top:body.scrollHeight,behavior:'smooth'});});if(who==='bot')speak(text);}
  function answer(q){
   const s=q.toLowerCase();
   if(/private.?label|oem|logo|brand/.test(s))return 'We welcome OEM and private-label discussions. Please share your target product, branding needs, estimated quantity and destination country. Our team can confirm what is possible.';
