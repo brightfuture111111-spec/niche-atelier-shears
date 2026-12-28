@@ -139,4 +139,90 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
  document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
+<!-- Niche Atelier Shears visitor assistant -->
+<div class="na-assistant" id="naAssistant">
+ <button class="na-robot-launcher" id="naRobotLauncher" type="button" aria-label="Open Niche Atelier assistant" aria-expanded="false">
+  <span class="na-robot-aura"></span>
+  <svg class="na-robot-figure" viewBox="0 0 120 132" role="img" aria-label="3D-style golden robot assistant">
+   <defs>
+    <linearGradient id="botGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".38" stop-color="#d8b36b"/><stop offset=".72" stop-color="#8d642c"/><stop offset="1" stop-color="#f4d99c"/></linearGradient>
+    <linearGradient id="botDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#45424b"/><stop offset=".5" stop-color="#171820"/><stop offset="1" stop-color="#08090d"/></linearGradient>
+    <radialGradient id="botFace"><stop stop-color="#303441"/><stop offset="1" stop-color="#090b12"/></radialGradient>
+   </defs>
+   <ellipse cx="60" cy="124" rx="35" ry="6" fill="#000" opacity=".55"/>
+   <path d="M42 91h36l9 27H33z" fill="url(#botDark)" stroke="#b98c49" stroke-width="2"/>
+   <path d="M49 95h22v17H49z" fill="url(#botGold)" opacity=".8"/>
+   <path d="M27 46Q27 15 60 13Q93 15 93 46V67Q92 91 60 93Q28 91 27 67Z" fill="url(#botDark)" stroke="url(#botGold)" stroke-width="3"/>
+   <path d="M34 47Q34 25 60 24Q86 25 86 47V66Q85 81 60 83Q35 81 34 66Z" fill="url(#botFace)" stroke="#6e5938" stroke-width="1.5"/>
+   <path d="M20 47Q12 49 15 61Q18 69 29 65M100 47Q108 49 105 61Q102 69 91 65" fill="none" stroke="url(#botGold)" stroke-width="6" stroke-linecap="round"/>
+   <path d="M60 13V5" stroke="#d8b36b" stroke-width="3"/><circle cx="60" cy="5" r="4" fill="#f5e2b6"/>
+   <ellipse cx="47" cy="53" rx="6" ry="8" fill="#70e5dc"/><ellipse cx="73" cy="53" rx="6" ry="8" fill="#70e5dc"/>
+   <path d="M49 69Q60 77 71 69" fill="none" stroke="#d8b36b" stroke-width="2.5" stroke-linecap="round"/>
+   <path d="M41 31Q60 20 79 31" fill="none" stroke="#fff0c8" stroke-width="2" opacity=".55"/>
+   <circle cx="60" cy="102" r="4" fill="#70e5dc"/>
+  </svg>
+  <span class="na-robot-label">ASK US</span>
+ </button>
+ <section class="na-chat-panel" id="naChatPanel" aria-label="Niche Atelier visitor assistant" hidden>
+  <div class="na-chat-head"><div><span class="na-online-dot"></span><strong>Atelier Assistant</strong><small>Here to help with your enquiry</small></div><button type="button" id="naChatClose" aria-label="Close chat">×</button></div>
+  <div class="na-chat-body" id="naChatBody" aria-live="polite">
+   <div class="na-message bot">Hello! Welcome to Niche Atelier Shears. I can help with product information, wholesale and private-label enquiries. What would you like to know?</div>
+   <div class="na-quick-choices"><button type="button" data-question="Do you offer private label and OEM?">OEM / Private label</button><button type="button" data-question="How can I request a wholesale quotation?">Wholesale quotation</button><button type="button" data-question="How can I get product specifications?">Product details</button></div>
+  </div>
+  <form class="na-chat-form" id="naChatForm"><input id="naChatInput" type="text" maxlength="400" placeholder="Type your question…" aria-label="Your question" required><button type="submit" aria-label="Send message">➤</button></form>
+  <div class="na-chat-foot">Automated website helper · Contact our team for confirmed specifications</div>
+ </section>
+</div>
+<style>
+.na-assistant{position:fixed;right:24px;bottom:22px;z-index:100;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Arial,Helvetica,sans-serif}
+.na-robot-launcher{position:relative;width:104px;height:120px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 9px 18px #0009);transition:transform .25s}
+.na-robot-launcher:hover{transform:translateY(-5px) scale(1.04)}
+.na-robot-figure{position:absolute;width:100%;height:100%;inset:0;overflow:visible;animation:naRobotFloat 3.6s ease-in-out infinite}
+.na-robot-aura{position:absolute;width:78px;height:78px;border-radius:50%;left:13px;top:17px;background:#d8b36b25;filter:blur(15px);animation:naAura 2.8s ease-in-out infinite}
+.na-robot-label{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:2px;color:#f0d49a;background:#101117;border:1px solid #9f7c45;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.na-chat-panel{width:min(360px,calc(100vw - 32px));height:470px;max-height:min(70vh,560px);background:#101117;border:1px solid #9e7a42;border-radius:13px;box-shadow:0 18px 65px #000c;overflow:hidden;display:flex;flex-direction:column}
+.na-chat-panel[hidden]{display:none}
+.na-chat-head{display:flex;justify-content:space-between;align-items:center;padding:16px 17px;background:linear-gradient(120deg,#292116,#14151d);border-bottom:1px solid #4b3b24}
+.na-chat-head strong{display:block;color:#f0d9ad;font:19px Georgia,serif}.na-chat-head small{display:block;color:#aaa;font-size:10px;margin-top:3px}
+.na-online-dot{display:inline-block;width:7px;height:7px;background:#70e5a4;border-radius:50%;margin-right:8px;box-shadow:0 0 9px #70e5a4}
+.na-chat-head>button{border:0;background:none;color:#d8b36b;font-size:25px;cursor:pointer}
+.na-chat-body{padding:16px;overflow:auto;flex:1}
+.na-message{max-width:91%;padding:11px 13px;border-radius:11px;margin:0 0 12px;font-size:12px;line-height:1.55;white-space:pre-wrap}
+.na-message.bot{background:#20212a;border:1px solid #39343a;color:#e9e4da;border-top-left-radius:3px}
+.na-message.user{background:#4a3921;color:#fff0d0;margin-left:auto;border-top-right-radius:3px}
+.na-quick-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.na-quick-choices button{background:#171820;border:1px solid #8f7040;color:#e7c98f;padding:8px 9px;border-radius:18px;font-size:10px;cursor:pointer}
+.na-quick-choices button:hover{background:#352918}
+.na-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #38333a}
+.na-chat-form input{min-width:0;flex:1;background:#08090d;border:1px solid #49434a;border-radius:7px;padding:11px;color:#eee;font-size:12px;outline:none}
+.na-chat-form input:focus{border-color:#d8b36b}
+.na-chat-form button{width:40px;border:0;border-radius:7px;background:#d8b36b;color:#09090b;font-size:18px;cursor:pointer}
+.na-chat-foot{text-align:center;padding:0 8px 11px;color:#8e8990;font-size:9px}
+@keyframes naRobotFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes naAura{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-width:600px){.na-assistant{right:12px;bottom:12px}.na-robot-launcher{width:88px;height:104px}.na-chat-panel{height: min(450px,68vh)}}
+@media(prefers-reduced-motion:reduce){.na-robot-figure,.na-robot-aura{animation:none}}
+</style>
+<script>
+(()=> {
+ const launcher=document.getElementById('naRobotLauncher'),panel=document.getElementById('naChatPanel'),close=document.getElementById('naChatClose'),body=document.getElementById('naChatBody'),form=document.getElementById('naChatForm'),input=document.getElementById('naChatInput');
+ const open=()=>{panel.hidden=false;launcher.setAttribute('aria-expanded','true');input.focus()};
+ const shut=()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');launcher.focus()};
+ launcher.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
+ function add(text,who){const el=document.createElement('div');el.className='na-message '+who;el.textContent=text;body.appendChild(el);body.scrollTop=body.scrollHeight;}
+ function answer(q){
+  const s=q.toLowerCase();
+  if(/private.?label|oem|logo|brand/.test(s))return 'We welcome OEM and private-label discussions. Please share your target product, branding needs, estimated quantity and destination country. Our team can confirm what is possible.';
+  if(/wholesale|quote|quotation|price|cost|order|quantity/.test(s))return 'For a wholesale quotation, please tell us the product type, estimated quantity, destination country and any branding requirements. Our team will review your request and confirm pricing and terms.';
+  if(/steel|size|specification|specs|model|product|catalogue|catalog/.test(s))return 'Our online catalogue is currently being updated. Exact specifications vary by model, so please contact our team for confirmed steel, size, finish and availability details.';
+  if(/ship|shipping|delivery|export|country/.test(s))return 'We welcome international trade enquiries. Please share your destination country and estimated order quantity so our team can discuss suitable shipping and order arrangements.';
+  if(/contact|email|whatsapp|phone|human|person|team/.test(s))return 'Please use the Contact section on this website to reach our team. The business email and phone details will appear there once verified contact information has been added.';
+  if(/where|location|sialkot/.test(s))return 'Niche Atelier Shears is based in Sialkot, Pakistan.';
+  return 'Thanks for your question. I can help with product details, wholesale, OEM and private-label enquiries. For a precise answer, please share your product requirements and contact our team through the Contact section.';
+ }
+ function send(q){const clean=q.trim();if(!clean)return;add(clean,'user');add(answer(clean),'bot');}
+ form.addEventListener('submit',e=>{e.preventDefault();send(input.value);input.value='';});
+ body.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.question)));
+})();
+</script>
 </body></html>
