@@ -88,7 +88,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
  function resize(){const dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);makeTargets();}
  function makeTargets(){
    const off=document.createElement('canvas');off.width=900;off.height=520;const c=off.getContext('2d');
-   c.fillStyle='#fff';c.textAlign='center';c.font='bold 112px Georgia';c.fillText('NA',450,205);
+   c.fillStyle='#fff';c.textAlign='center';c.font='bold 112px Georgia';c.fillText('NAS',450,205);
    c.font='46px Georgia';c.fillText('NICHE ATELIER',450,310);
    c.font='bold 37px Arial';c.fillText('S H E A R S',450,365);
    c.font='18px Arial';c.fillText('PRECISION  ·  PERFORMANCE  ·  PROFESSIONALISM',450,420);
@@ -104,8 +104,8 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    c.beginPath();c.arc(450,91,7,0,Math.PI*2);c.fill();c.restore();
    const data=c.getImageData(0,0,900,520).data,pts=[];
    const scale=Math.min(W/900,H/520)*.88,ox=(W-900*scale)/2,oy=(H-520*scale)/2;
-   for(let y=0;y<520;y+=5)for(let x=0;x<900;x+=5){if(data[(y*900+x)*4+3]>120)pts.push({x:ox+x*scale,y:oy+y*scale});}
-   particles=pts.map((t,i)=>({tx:t.x,ty:t.y,x:W/2,y:H/2,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,r:1+Math.random()*1.2,color:palette[i%palette.length],delay:Math.random()*900}));
+   for(let y=0;y<520;y+=4)for(let x=0;x<900;x+=4){if(data[(y*900+x)*4+3]>120)pts.push({x:ox+x*scale,y:oy+y*scale});}
+   particles=pts.map((t,i)=>({tx:t.x,ty:t.y,x:W/2,y:H/2,vx:(Math.random()-.5)*8,vy:(Math.random()-.5)*8,r:1.7+Math.random()*1.5,color:palette[i%palette.length],delay:Math.random()*900}));
  }
  function dot(x,y,r,color,a=1){ctx.globalAlpha=a;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
  function animate(now){
@@ -113,7 +113,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    // one luminous seed appears first, then releases a field of particles
    const seedX=W/2,seedY=H/2;
    if(elapsed<650){const pulse=5+Math.sin(now/90)*2;ctx.shadowBlur=35;ctx.shadowColor='#f2cf8b';dot(seedX,seedY,pulse,'#fff2c7');ctx.shadowBlur=0;}
-   particles.forEach((p,i)=>{const local=elapsed-500-p.delay;if(local>0){const ease=Math.min(local/1800,1);const spread=(1-ease)*Math.min(W,H)*.36;p.x+=(p.tx-p.x)*(.012+ease*.035);p.y+=(p.ty-p.y)*(.012+ease*.035);if(ease<.25){p.x+=Math.sin(now/230+i)*.22;p.y+=Math.cos(now/250+i)*.22;}dot(p.x,p.y,p.r,p.color,.25+ease*.75);} });
+   particles.forEach((p,i)=>{const local=elapsed-500-p.delay;if(local>0){const ease=Math.min(local/1800,1);const spread=(1-ease)*Math.min(W,H)*.36;p.x+=(p.tx-p.x)*(.012+ease*.035);p.y+=(p.ty-p.y)*(.012+ease*.035);if(ease<.25){p.x+=Math.sin(now/230+i)*.22;p.y+=Math.cos(now/250+i)*.22;}ctx.shadowBlur=ease>.7?5:2;ctx.shadowColor=p.color;dot(p.x,p.y,p.r,p.color,.68+ease*.32);ctx.shadowBlur=0;} });
    if(elapsed>650&&elapsed<1100){ctx.shadowBlur=28;ctx.shadowColor='#d8b36b';dot(seedX,seedY,3,'#fff');ctx.shadowBlur=0;}
    requestAnimationFrame(animate);
  }
