@@ -19,8 +19,7 @@
 #particleLogo{width:min(850px,96vw);height:min(570px,78vh);display:block}
 .intro-ui{position:absolute;bottom:8%;left:0;right:0;text-align:center}
 .intro-kicker{font-size:9px;letter-spacing:.48em;text-transform:uppercase;color:#bdb7ae}
-.sound-btn{margin-top:18px;border:1px solid #b99a62;background:#0d0e14;color:#e9d5a9;padding:10px 17px;letter-spacing:.16em;text-transform:uppercase;font-size:9px;cursor:pointer}
-.sound-btn:hover{background:#b99a62;color:#090909}
+.sound-btn{position:absolute;right:24px;top:24px;width:46px;height:46px;display:grid;place-items:center;border:1px solid #b99a62;border-radius:50%;background:#0d0e14;color:#e9d5a9;padding:0;cursor:pointer;box-shadow:0 4px 18px #0008;transition:background .2s,transform .2s}.sound-btn:hover{background:#b99a62;color:#090909;transform:scale(1.06)}.sound-btn svg{width:21px;height:21px;display:block}.sound-btn[aria-pressed="false"]{color:#8d8990;border-color:#625b52}
 .skip{display:block;margin-top:11px;color:#817d84;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
 header{position:fixed;top:0;left:0;right:0;z-index:40;background:#08090de8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff12}
 .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:18px Georgia,serif;letter-spacing:2px}.brand span{color:var(--gold)}nav{display:flex;gap:25px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#d0ccc4}nav a:hover{color:var(--gold)}.nav-cta,.btn{display:inline-block;border:1px solid var(--gold);padding:12px 18px;color:var(--gold);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;transition:.25s}.nav-cta:hover,.btn:hover{background:var(--gold);color:#090909;box-shadow:0 0 25px #d5ae6833}.btn.primary{background:var(--gold);color:#08090d}
@@ -51,7 +50,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
 <div id="intro">
  <canvas id="particleLogo" aria-label="Niche Atelier Shears logo forming from colored particles"></canvas>
  <div class="intro-ui">
-  <button class="sound-btn" id="soundToggle" type="button">♫ Enable welcome voice &amp; sound</button>
+  <button class="sound-btn" id="soundToggle" type="button" aria-label="Turn welcome sound on" title="Turn welcome sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
   <a class="skip" href="#home" id="skipIntro">Enter website</a>
  </div>
 </div>
@@ -124,10 +123,12 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
      audio=audio||new AC();if(audio.state==='suspended')audio.resume();
      const t=audio.currentTime;
      [392,523.25,659.25,783.99,1046.5].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(f,t+i*.13);g.gain.setValueAtTime(.0001,t+i*.13);g.gain.exponentialRampToValueAtTime(.07,t+i*.13+.025);g.gain.exponentialRampToValueAtTime(.0001,t+i*.13+.65);o.connect(g);g.connect(audio.destination);o.start(t+i*.13);o.stop(t+i*.13+.7);});
-     document.getElementById('soundToggle').textContent='♫ Sound effect enabled';
+     updateSoundButton();
    }catch(e){}
  }
  const soundButton=document.getElementById('soundToggle');
+ function updateSoundButton(){soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.setAttribute('aria-label',soundOn?'Turn welcome sound off':'Turn welcome sound on');soundButton.title=soundOn?'Turn welcome sound off':'Turn welcome sound on';soundButton.innerHTML=soundOn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';}
+
  let introWelcomeSpoken=false;
  function speakIntroWelcome(){
    if(introWelcomeSpoken)return;
@@ -141,12 +142,13 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
      const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny|ava|serena| victoria|susan|hazel|libby|sonia|google us english/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang)&&/female|woman/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang))||voices.find(v=>/^en(-|_)/i.test(v.lang));
      if(preferred)greeting.voice=preferred;
      window.speechSynthesis.speak(greeting);
-     soundButton.textContent='♫ Welcome voice & sound enabled';
+
    }catch(e){}
  }
- soundButton.addEventListener('click',()=>{if(!soundOn){soundOn=true;playChime();}speakIntroWelcome();});
+ soundButton.addEventListener('click',()=>{['pointerdown','keydown','touchstart'].forEach(type=>document.removeEventListener(type,enableSoundOnFirstInteraction));if(soundOn){soundOn=false;if('speechSynthesis' in window)window.speechSynthesis.cancel();}else{soundOn=true;playChime();speakIntroWelcome();}updateSoundButton();});
  // Browsers block audio until a visitor interacts. Start the chime and welcome voice on the first tap or key press.
- function enableSoundOnFirstInteraction(){
+ function enableSoundOnFirstInteraction(event){
+   if(event&&event.target&&event.target.closest&&event.target.closest('#soundToggle'))return;
    if(!soundOn){soundOn=true;playChime();}
    speakIntroWelcome();
    ['pointerdown','keydown','touchstart'].forEach(type=>document.removeEventListener(type,enableSoundOnFirstInteraction));
