@@ -94,8 +94,16 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    c.font='46px Georgia';c.fillText('NICHE ATELIER',450,310);
    c.font='bold 37px Arial';c.fillText('S H E A R S',450,365);
    c.font='18px Arial';c.fillText('PRECISION  ·  PERFORMANCE  ·  PROFESSIONALISM',450,420);
-   // Scissor-like icon above the monogram
-   c.lineWidth=9;c.strokeStyle='#fff';c.beginPath();c.arc(330,90,38,0,Math.PI*2);c.arc(570,90,38,0,Math.PI*2);c.moveTo(356,116);c.lineTo(545,5);c.moveTo(544,116);c.lineTo(355,5);c.stroke();
+   // Refined professional-shear icon above the monogram
+   c.save();c.lineCap='round';c.lineJoin='round';c.strokeStyle='#fff';c.fillStyle='#fff';
+   c.lineWidth=7;
+   // Two elegant, tapered blades meeting at the pivot
+   c.beginPath();c.moveTo(447,91);c.quadraticCurveTo(428,52,397,12);c.quadraticCurveTo(393,7,399,5);c.quadraticCurveTo(438,35,458,82);c.stroke();
+   c.beginPath();c.moveTo(453,91);c.quadraticCurveTo(472,52,503,12);c.quadraticCurveTo(507,7,501,5);c.quadraticCurveTo(462,35,442,82);c.stroke();
+   // Sculpted finger rings and short shanks
+   c.lineWidth=7;c.beginPath();c.ellipse(405,113,25,29,-.28,0,Math.PI*2);c.ellipse(495,113,25,29,.28,0,Math.PI*2);c.stroke();
+   c.beginPath();c.moveTo(425,94);c.lineTo(447,91);c.moveTo(475,94);c.lineTo(453,91);c.stroke();
+   c.beginPath();c.arc(450,91,7,0,Math.PI*2);c.fill();c.restore();
    const data=c.getImageData(0,0,900,520).data,pts=[];
    const scale=Math.min(W/900,H/520)*.88,ox=(W-900*scale)/2,oy=(H-520*scale)/2;
    for(let y=0;y<520;y+=5)for(let x=0;x<900;x+=5){if(data[(y*900+x)*4+3]>120)pts.push({x:ox+x*scale,y:oy+y*scale});}
