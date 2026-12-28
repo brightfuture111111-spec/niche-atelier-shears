@@ -88,7 +88,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
  function resize(){const dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);makeTargets();}
  function makeTargets(){
    const off=document.createElement('canvas');off.width=900;off.height=520;const c=off.getContext('2d');
-   c.fillStyle='#fff';c.textAlign='center';c.font='bold 112px Georgia';c.fillText('NAS',450,205);
+   c.fillStyle='#fff';c.strokeStyle='#fff';c.textAlign='center';c.textBaseline='alphabetic';c.font='900 132px Arial, Georgia, serif';c.lineWidth=3;c.strokeText('NAS',450,215);c.fillText('NAS',450,215);
    c.font='46px Georgia';c.fillText('NICHE ATELIER',450,310);
    c.font='bold 37px Arial';c.fillText('S H E A R S',450,365);
    c.font='18px Arial';c.fillText('PRECISION  ·  PERFORMANCE  ·  PROFESSIONALISM',450,420);
