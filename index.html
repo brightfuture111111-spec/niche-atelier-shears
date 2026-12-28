@@ -51,8 +51,8 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
 <div id="intro">
  <canvas id="particleLogo" aria-label="Niche Atelier Shears logo forming from colored particles"></canvas>
  <div class="intro-ui">
-  <div class="intro-kicker">A new standard in professional shears</div>
-  <button class="sound-btn" id="soundToggle" type="button">♫ Enable sound effect</button>
+  <div class="intro-kicker">WELCOME TO NICHE ATELIER SHEARS<br><span style="display:inline-block;margin-top:10px;letter-spacing:.22em;font-size:9px;color:#b99a62">A NEW STANDARD IN PROFESSIONAL SHEARS</span></div>
+  <button class="sound-btn" id="soundToggle" type="button">♫ Enable welcome voice &amp; sound</button>
   <a class="skip" href="#home" id="skipIntro">Enter website</a>
  </div>
 </div>
@@ -121,12 +121,27 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    }catch(e){}
  }
  const soundButton=document.getElementById('soundToggle');
- soundButton.addEventListener('click',()=>{soundOn=true;playChime();});
- // Browsers block sound autoplay. Play the intro chime on the visitor's first real interaction.
+ let introWelcomeSpoken=false;
+ function speakIntroWelcome(){
+   if(introWelcomeSpoken)return;
+   introWelcomeSpoken=true;
+   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
+   try{
+     window.speechSynthesis.cancel();
+     const greeting=new SpeechSynthesisUtterance('Welcome to Niche Atelier Shears. Professional barber and hairdressing shears, crafted for your business.');
+     greeting.lang='en-US';greeting.rate=.9;greeting.pitch=1.04;greeting.volume=1;
+     const voices=window.speechSynthesis.getVoices();
+     const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny/i.test(v.name))||voices.find(v=>/^en(-|_)/i.test(v.lang));
+     if(preferred)greeting.voice=preferred;
+     window.speechSynthesis.speak(greeting);
+     soundButton.textContent='♫ Welcome voice & sound enabled';
+   }catch(e){}
+ }
+ soundButton.addEventListener('click',()=>{if(!soundOn){soundOn=true;playChime();}speakIntroWelcome();});
+ // Browsers block audio until a visitor interacts. Start the chime and welcome voice on the first tap or key press.
  function enableSoundOnFirstInteraction(){
-   if(soundOn)return;
-   soundOn=true;
-   playChime();
+   if(!soundOn){soundOn=true;playChime();}
+   speakIntroWelcome();
    ['pointerdown','keydown','touchstart'].forEach(type=>document.removeEventListener(type,enableSoundOnFirstInteraction));
  }
  ['pointerdown','keydown','touchstart'].forEach(type=>document.addEventListener(type,enableSoundOnFirstInteraction,{once:true,passive:true}));
