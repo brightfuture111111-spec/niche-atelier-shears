@@ -129,9 +129,9 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    try{
      window.speechSynthesis.cancel();
      const greeting=new SpeechSynthesisUtterance('Welcome to Niche Atelier Shears. Professional barber and hairdressing shears, crafted for your business.');
-     greeting.lang='en-US';greeting.rate=.9;greeting.pitch=1.04;greeting.volume=1;
+     greeting.lang='en-US';greeting.rate=.88;greeting.pitch=1.12;greeting.volume=1;
      const voices=window.speechSynthesis.getVoices();
-     const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny/i.test(v.name))||voices.find(v=>/^en(-|_)/i.test(v.lang));
+     const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny|ava|serena| victoria|susan|hazel|libby|sonia|google us english/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang)&&/female|woman/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang))||voices.find(v=>/^en(-|_)/i.test(v.lang));
      if(preferred)greeting.voice=preferred;
      window.speechSynthesis.speak(greeting);
      soundButton.textContent='♫ Welcome voice & sound enabled';
@@ -233,9 +233,9 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
   if(!voiceEnabled||!voiceSupported)return;
   window.speechSynthesis.cancel();
   const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang='en-US';utterance.rate=0.94;utterance.pitch=1.05;utterance.volume=1;
+  utterance.lang='en-US';utterance.rate=0.92;utterance.pitch=1.1;utterance.volume=1;
   const voices=window.speechSynthesis.getVoices();
-  const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny/i.test(v.name))||voices.find(v=>/^en(-|_)/i.test(v.lang));
+  const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny|ava|serena| victoria|susan|hazel|libby|sonia|google us english/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang)&&/female|woman/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang))||voices.find(v=>/^en(-|_)/i.test(v.lang));
   if(preferred)utterance.voice=preferred;
   window.speechSynthesis.speak(utterance);
  }
