@@ -161,7 +161,8 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    ctx.shadowBlur=0;
    if(!intro.classList.contains('hide')&&progress<1)requestAnimationFrame(animate);
  }
-    try{
+ function playChime(){
+   try{
      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
      audio=audio||new AC();if(audio.state==='suspended')audio.resume();
      const t=audio.currentTime;
@@ -169,6 +170,26 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
      updateSoundButton();
    }catch(e){}
  }
+ function playClickSound(){
+   if(!soundOn||!audio)return;
+   try{
+     if(audio.state==='suspended')audio.resume();
+     const t=audio.currentTime;
+     const oscillator=audio.createOscillator(),gain=audio.createGain();
+     oscillator.type='sine';
+     oscillator.frequency.setValueAtTime(720,t);
+     oscillator.frequency.exponentialRampToValueAtTime(510,t+.045);
+     gain.gain.setValueAtTime(.0001,t);
+     gain.gain.exponentialRampToValueAtTime(.022,t+.006);
+     gain.gain.exponentialRampToValueAtTime(.0001,t+.055);
+     oscillator.connect(gain);gain.connect(audio.destination);
+     oscillator.start(t);oscillator.stop(t+.06);
+   }catch(e){}
+ }
+ document.addEventListener('click',event=>{
+   if(event.target&&event.target.closest&&event.target.closest('#soundToggle'))return;
+   playClickSound();
+ },true);
  const soundButton=document.getElementById('soundToggle');
  function updateSoundButton(){soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.setAttribute('aria-label',soundOn?'Turn welcome sound off':'Turn welcome sound on');soundButton.title=soundOn?'Turn welcome sound off':'Turn welcome sound on';soundButton.innerHTML=soundOn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';}
 
