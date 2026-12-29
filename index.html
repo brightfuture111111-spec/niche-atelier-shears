@@ -82,7 +82,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    <figure class="factory-photo reveal"><img src="factory-building.jpg" alt="Niche Atelier Shears factory building" loading="lazy"><figcaption>Our factory</figcaption></figure>
    <figure class="factory-photo reveal"><img src="factory-entrance.jpg" alt="Entrance to the Niche Atelier Shears factory" loading="lazy"><figcaption>Factory entrance</figcaption></figure>
   </div>
-  <div class="factory-video-grid"><article class="factory-video reveal"><div><span class="eyebrow">Factory tour</span><h3>Inside Niche Atelier Shears</h3><p>Explore our Sialkot factory, showroom displays and workspaces in this branded factory tour.</p></div><video controls playsinline preload="metadata" poster="factory-video-preview.jpg"><source src="NAS_factory_tour_with_music.mp4" type="video/mp4">Your browser does not support the video element.</video></article><article class="factory-video reveal"><div><span class="eyebrow">Precision finishing</span><h3>Scissor Sharpening &amp; Finishing</h3><p>See a real close-up of the sharpening and finishing work behind our scissors.</p></div><video controls playsinline preload="metadata" poster="factory-production.jpg"><source src="WhatsApp%20Video%202026-12-29%20at%203.52.45%20PM.mp4" type="video/mp4">Your browser does not support the video element.</video></article></div>
+  <div class="factory-video-grid"><article class="factory-video reveal"><div><span class="eyebrow">Factory tour</span><h3>Inside Niche Atelier Shears</h3><p>Explore our Sialkot factory, showroom displays and workspaces in this branded factory tour.</p></div><video controls playsinline muted preload="metadata" poster="factory-video-preview.jpg"><source src="NAS_factory_tour_with_music.mp4" type="video/mp4">Your browser does not support the video element.</video></article><article class="factory-video reveal"><div><span class="eyebrow">Precision finishing</span><h3>Scissor Sharpening &amp; Finishing</h3><p>See a real close-up of the sharpening and finishing work behind our scissors.</p></div><video controls playsinline muted preload="metadata" poster="factory-production.jpg"><source src="WhatsApp%20Video%202026-12-29%20at%203.52.45%20PM.mp4" type="video/mp4">Your browser does not support the video element.</video></article></div>
  </div>
 </section>
 <style>
@@ -329,6 +329,32 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
  function send(q){const clean=q.trim();if(!clean)return;add(clean,'user');add(answer(clean),'bot');}
  form.addEventListener('submit',e=>{e.preventDefault();send(input.value);input.value='';});
  body.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.question)));
+})();
+</script>
+<script>
+(()=> {
+ const videoSection=document.querySelector('.factory-video-grid');
+ if(!videoSection||!('IntersectionObserver' in window))return;
+ const videos=Array.from(videoSection.querySelectorAll('video'));
+ let sectionIsVisible=false;
+ function syncPlayback(){
+  const shouldPlay=sectionIsVisible&&!document.hidden;
+  videos.forEach(video=>{
+   if(shouldPlay){
+    video.muted=true;
+    const attempt=video.play();
+    if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
+   }else{
+    video.pause();
+   }
+  });
+ }
+ const observer=new IntersectionObserver(entries=>{
+  sectionIsVisible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=0.15);
+  syncPlayback();
+ },{threshold:[0,0.15,0.35]});
+ observer.observe(videoSection);
+ document.addEventListener('visibilitychange',syncPlayback);
 })();
 </script>
 </body></html>
