@@ -1,24 +1,31 @@
-NICHE ATLIER SHEARS — WEBSITE V3
+NICHE ATELIER SHEARS — WEBSITE
 
-The opening animation begins with one glowing point, then particles multiply and assemble into a multicolour dotted brand mark and wordmark. The intro has a generated chime sound effect. Browsers block audio autoplay, so visitors must click "Enable sound effect" to hear it. The intro continues visually and can be skipped.
+Live source: index.html
+Repository branch: main
 
-Included:
-- Responsive luxury/futuristic website
-- SEO title, meta description, keywords and social sharing metadata
-- Product category catalogue and buyer-oriented copy
-- Wholesale, OEM and private-label sections
-- FAQ content
-- Particle-logo welcome animation and original synthesized chime
-- Scroll reveal and mobile layouts
+Business details shown on the website:
+- Niche Atelier Shears (NAS), established in 2008.
+- Factory: Defence Road, Factory Area, Sialkot, Pakistan.
+- Business email: brightfuture111111@gmail.com
+- WhatsApp Business: +92 342 6201706
+- Instagram: https://www.instagram.com/niche_atelier_shears/
+- Export markets include the United Kingdom, United States, Germany and other destinations.
+- Product range: all types of scissors, with a primary specialization in professional barber scissors.
+- Services: wholesale enquiries, OEM and private-label projects.
 
-Accuracy:
-No unverified steel grades, sizes, prices, certifications, production capacity, delivery promises or technical claims have been invented. The product catalogue is category-level, not model-specific. Exact model specs should be added when confirmed.
+Website features:
+- Existing horizontal NAS wordmark and NAS emblem in assets/.
+- Opening particle-logo animation set to 1.5 seconds, with automatic entry.
+- Responsive layout and SEO metadata.
+- Product category overview; actual product photographs and model-specific specifications will be added when supplied.
+- Company profile, manufacturing capabilities, OEM/private-label information, FAQ and contact details.
+- WhatsApp and email contact links plus Instagram profile link.
+- Website assistant with NAS-specific product, wholesale, OEM and contact guidance.
 
-Before publishing:
-1. Replace [ADD YOUR BUSINESS EMAIL] and [ADD YOUR INTERNATIONAL NUMBER].
-2. Add real product and factory photographs.
-3. Confirm exact models, steel grades, sizes, blade types, finishes, packaging and MOQ.
-4. Add a working enquiry form or WhatsApp link when the business contact is supplied.
+Accuracy notes:
+- The website describes manufacturing standards and scalable production capabilities without claiming a specific third-party certification or literally unlimited capacity.
+- Exact model specifications, materials, sizes, prices, minimum order quantities, production lead times and certifications should only be published once confirmed.
+- Factory and product photos/videos are pending from the business owner.
+- Dedicated LinkedIn and Facebook business pages will be connected when created.
 
-Free hosting:
-Upload index.html to a public GitHub repository, then enable Settings > Pages > Deploy from a branch > main > /(root). GitHub Pages will provide the public URL.
+GitHub Pages deployment is configured separately in repository settings. Changes committed to the published branch normally appear after the Pages build completes.
