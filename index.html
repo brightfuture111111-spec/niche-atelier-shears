@@ -82,7 +82,7 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
    <figure class="factory-photo reveal"><img src="factory-building.jpg" alt="Niche Atelier Shears factory building" loading="lazy"><figcaption>Our factory</figcaption></figure>
    <figure class="factory-photo reveal"><img src="factory-entrance.jpg" alt="Entrance to the Niche Atelier Shears factory" loading="lazy"><figcaption>Factory entrance</figcaption></figure>
   </div>
-  <div class="factory-video reveal"><div><span class="eyebrow">A look inside NAS</span><h3>NAS — Niche Atelier Shears</h3><p>Manufactured by Mian Naveed · Razor &amp; Scissors Manufacturer · Sialkot, Pakistan.</p><p>Tour our Sialkot facility, showroom displays and workspaces.</p></div><video controls playsinline preload="metadata"><source src="factory-tour.mp4" type="video/mp4">Your browser does not support the video element.</video></div>
+  <div class="factory-video-grid"><article class="factory-video reveal"><div><span class="eyebrow">Factory tour</span><h3>Inside Niche Atelier Shears</h3><p>Explore our Sialkot factory, showroom displays and workspaces in this branded factory tour.</p></div><video controls playsinline preload="metadata"><source src="NAS_factory_tour_with_music.mp4" type="video/mp4">Your browser does not support the video element.</video></article><article class="factory-video reveal"><div><span class="eyebrow">Precision finishing</span><h3>Scissor Sharpening &amp; Finishing</h3><p>See a real close-up of the sharpening and finishing work behind our scissors.</p></div><video controls playsinline preload="metadata"><source src="WhatsApp%20Video%202026-12-29%20at%203.52.45%20PM.mp4" type="video/mp4">Your browser does not support the video element.</video></article></div>
  </div>
 </section>
 <style>
@@ -92,11 +92,11 @@ footer{border-top:1px solid #302c34;padding:27px 0;color:#8d8990;font-size:10px;
 .factory-photo img{display:block;width:100%;height:clamp(220px,32vw,390px);object-fit:cover;transition:transform .5s ease}
 .factory-photo:hover img{transform:scale(1.035)}
 .factory-photo figcaption{padding:12px 15px;color:#e7d5b3;font:18px Georgia,serif;background:#11131b}
-.factory-video{display:grid;grid-template-columns:.7fr 1.3fr;gap:26px;align-items:center;margin-top:30px;padding:22px;border:1px solid #51432d;background:#101117}
+.factory-video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.factory-video{display:grid;grid-template-columns:1fr;gap:16px;align-content:start;padding:22px;border:1px solid #51432d;background:#101117}
 .factory-video h3{font:28px Georgia,serif;font-weight:400;margin:8px 0}
 .factory-video p{color:#aaa}
 .factory-video video{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#050608}
-@media(max-width:650px){.factory-grid{grid-template-columns:1fr}.factory-video{grid-template-columns:1fr;padding:15px}}
+@media(max-width:650px){.factory-grid{grid-template-columns:1fr}.factory-video-grid{grid-template-columns:1fr}.factory-video{padding:15px}}
 </style>
 <section class="credentials" id="credentials" style="background:linear-gradient(120deg,#15130f,#0b0c11);border-top:1px solid #3b3020;border-bottom:1px solid #3b3020">
  <div class="wrap" style="display:grid;grid-template-columns:1fr minmax(240px,.8fr);gap:42px;align-items:center">
