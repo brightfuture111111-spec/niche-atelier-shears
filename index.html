@@ -198,11 +198,13 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <label for="matteScissorQty">Your required quantity (pieces)</label>
 <input id="matteScissorQty" type="number" min="10" step="1" value="10" inputmode="numeric" aria-describedby="matteScissorMin">
 <small id="matteScissorMin">Minimum order: 10–15 pieces. Enter 10 or more.</small>
+<fieldset class="matte-message-choice"><legend>Choose your WhatsApp message</legend><label><input type="radio" name="matteMessageMode" value="auto" checked> Use the prepared message</label><label><input type="radio" name="matteMessageMode" value="custom"> Write my own message</label><textarea id="matteCustomMessage" rows="4" placeholder="Write your message here..." aria-label="Your own WhatsApp message" hidden></textarea>
+<div id="matteCustomOptions" hidden>
 <label for="matteScissorSize">Choose your scissors size</label>
 <select id="matteScissorSize"><option value="Not selected">Select size</option><option value="6 inch">6 inch</option><option value="6.5 inch">6.5 inch</option><option value="Both 6 inch and 6.5 inch">Both sizes</option></select>
 <label for="matteScissorSteel">Choose your steel</label>
 <select id="matteScissorSteel"><option value="Not selected">Select steel option</option><option value="High-carbon steel">High-carbon steel</option><option value="410 stainless steel">410 stainless steel</option><option value="420J2 stainless steel">420J2 stainless steel</option><option value="Other steel grade (please advise)">Other steel grade / please advise</option></select>
-<fieldset class="matte-message-choice"><legend>Choose your WhatsApp message</legend><label><input type="radio" name="matteMessageMode" value="auto" checked> Use the prepared message</label><label><input type="radio" name="matteMessageMode" value="custom"> Write my own message</label><textarea id="matteCustomMessage" rows="4" placeholder="Write your message here..." aria-label="Your own WhatsApp message" hidden></textarea></fieldset>
+</div></fieldset>
 <a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
 <small class="matte-wa-note">Your selected quantity and product details will be included in the WhatsApp message.</small>
 </div>
@@ -536,15 +538,19 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const quantity=Number.isFinite(raw)&&raw>=10?Math.floor(raw):10;
   const mode=document.querySelector('input[name="matteMessageMode"]:checked');
   const custom=document.getElementById('matteCustomMessage');
+  const isCustom=!!(mode&&mode.value==='custom');
+  const options=document.getElementById('matteCustomOptions');
   const size=document.getElementById('matteScissorSize').value;
   const steel=document.getElementById('matteScissorSteel').value;
-  const details='\n\nProduct: Matte Black Coated Professional Barber Scissors\nRequired quantity: '+quantity+' pieces.\nCustomer selected size: '+size+'.\nCustomer selected steel: '+steel+'.\nProduct photos (front and reverse):\n'+front+'\n'+reverse;
+  const details='\n\nProduct: Matte Black Coated Professional Barber Scissors\nRequired quantity: '+quantity+' pieces.\nProduct photos (front and reverse):\n'+front+'\n'+reverse;
+  const selectedOptions='\nSelected size: '+size+'.\nSelected steel: '+steel+'.';
   const automatic='Hello Niche Atelier Shears, I am interested in buying your Matte Black Coated Professional Barber Scissors. Please share the price, availability and details.'+details+'\n\nPlease guide me with the quotation and shipping details.';
   const own=(custom.value||'').trim();
-  const message=mode&&mode.value==='custom'?(own||'Hello, I would like to enquire about this scissors model.')+details:automatic;
+  const message=isCustom?(own||'Hello, I would like to enquire about this scissors model.')+selectedOptions+details:automatic;
   link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
   link.dataset.shareMessage=message;
-  custom.hidden=!(mode&&mode.value==='custom');
+  custom.hidden=!isCustom;
+  options.hidden=!isCustom;
  }
  qty.addEventListener('input',updateWhatsAppLink);
  document.querySelectorAll('input[name="matteMessageMode"]').forEach(function(option){option.addEventListener('change',updateWhatsAppLink);});
