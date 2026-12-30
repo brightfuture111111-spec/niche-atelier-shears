@@ -61,7 +61,8 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 .product-order-box small{display:block;color:#aaa;font-size:10px;line-height:1.5;margin-top:7px}
 .product-order-box .matte-whatsapp-cta{display:block;text-align:center;margin-top:13px;background:#187a4b;border-color:#187a4b;color:#fff;padding:12px 15px}
 .product-order-box .matte-whatsapp-cta:hover{background:#14663e}
-.product-order-box .matte-wa-note{color:#8eaa99}.product .sku{color:var(--gold);font-size:9px;letter-spacing:2px}.product h3{font:25px Georgia,serif;font-weight:400;margin:9px 0}.product p{color:#aaa;font-size:13px;min-height:62px}.product .details{display:inline-block;color:var(--gold);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px}
+.product-order-box .matte-wa-note{color:#8eaa99}
+.matte-message-choice{border:0;padding:0;margin:15px 0 0;min-width:0}.matte-message-choice legend{color:var(--gold);font-size:10px;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:9px}.matte-message-choice label{display:flex;align-items:center;gap:9px;color:#ddd8ce;font-size:12px;letter-spacing:0;text-transform:none;margin:9px 0}.matte-message-choice input[type=radio]{accent-color:#c9a66a;width:16px;height:16px;flex:0 0 auto}.matte-message-choice textarea{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:11px;border:1px solid #746348;background:#151720;color:#f5f0e6;font:inherit;font-size:13px;line-height:1.5;resize:vertical}.matte-message-choice textarea[hidden]{display:none}.product .sku{color:var(--gold);font-size:9px;letter-spacing:2px}.product h3{font:25px Georgia,serif;font-weight:400;margin:9px 0}.product p{color:#aaa;font-size:13px;min-height:62px}.product .details{display:inline-block;color:var(--gold);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px}
 .oem{background:linear-gradient(110deg,#1b1711,#0c0d12 70%);border-top:1px solid #352d20;border-bottom:1px solid #352d20}.oem-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}.oem ul{list-style:none;padding:0;margin:24px 0}.oem li{padding:10px 0;border-bottom:1px solid #37302a;color:#d0cbc2}.oem li:before{content:"✦";color:var(--gold);margin-right:12px}.oem-card{padding:30px;border:1px solid var(--gold);background:#0b0c11}.oem-card h3{font:28px Georgia,serif;font-weight:400;margin:0}
 .process{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.step{border-left:1px solid var(--gold);padding-left:17px}.step strong{font:28px Georgia,serif;color:var(--gold)}.step h3{font-size:12px;letter-spacing:1px;text-transform:uppercase}.step p{font-size:12px;color:#aaa}
 .faq{background:#101119}.faq details{border-bottom:1px solid #34313a;padding:18px 0}.faq summary{cursor:pointer;color:#e9e4da;font:20px Georgia,serif}.faq details p{color:#aaa;max-width:850px;font-size:14px}
@@ -195,6 +196,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <label for="matteScissorQty">Your required quantity (pieces)</label>
 <input id="matteScissorQty" type="number" min="10" step="1" value="10" inputmode="numeric" aria-describedby="matteScissorMin">
 <small id="matteScissorMin">Minimum order: 10–15 pieces. Enter 10 or more.</small>
+<fieldset class="matte-message-choice"><legend>Choose your WhatsApp message</legend><label><input type="radio" name="matteMessageMode" value="auto" checked> Use the prepared message</label><label><input type="radio" name="matteMessageMode" value="custom"> Write my own message</label><textarea id="matteCustomMessage" rows="4" placeholder="Write your message here..." aria-label="Your own WhatsApp message" hidden></textarea></fieldset>
 <a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
 <small class="matte-wa-note">Your selected quantity and product details will be included in the WhatsApp message.</small>
 </div>
@@ -511,10 +513,18 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  function updateWhatsAppLink(){
   const raw=Number(qty.value);
   const quantity=Number.isFinite(raw)&&raw>=10?Math.floor(raw):10;
-  const message='Hello Niche Atelier Shears, I am interested in buying your Matte Black Coated Professional Barber Scissors. Please share the price, availability and details.\n\nRequired quantity: '+quantity+' pieces.\nAvailable sizes: 6 inch / 6.5 inch.\nSteel options: high-carbon steel, 410 stainless steel, 420J2 stainless steel and other grades on request.\n\nProduct photos (front and reverse):\n'+front+'\n'+reverse+'\n\nPlease guide me with the quotation and shipping details.';
+  const mode=document.querySelector('input[name="matteMessageMode"]:checked');
+  const custom=document.getElementById('matteCustomMessage');
+  const details='\n\nProduct: Matte Black Coated Professional Barber Scissors\nRequired quantity: '+quantity+' pieces.\nAvailable sizes: 6 inch / 6.5 inch.\nSteel options: high-carbon steel, 410 stainless steel, 420J2 stainless steel and other grades on request.\nProduct photos (front and reverse):\n'+front+'\n'+reverse;
+  const automatic='Hello Niche Atelier Shears, I am interested in buying your Matte Black Coated Professional Barber Scissors. Please share the price, availability and details.'+details+'\n\nPlease guide me with the quotation and shipping details.';
+  const own=(custom.value||'').trim();
+  const message=mode&&mode.value==='custom'?(own||'Hello, I would like to enquire about this scissors model.')+details:automatic;
   link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+  custom.hidden=!(mode&&mode.value==='custom');
  }
  qty.addEventListener('input',updateWhatsAppLink);
+ document.querySelectorAll('input[name="matteMessageMode"]').forEach(function(option){option.addEventListener('change',updateWhatsAppLink);});
+ document.getElementById('matteCustomMessage').addEventListener('input',updateWhatsAppLink);
  qty.addEventListener('change',function(){if(!qty.value||Number(qty.value)<10)qty.value='10';updateWhatsAppLink();});
  link.addEventListener('click',function(event){if(!qty.value||Number(qty.value)<10){event.preventDefault();qty.value='10';updateWhatsAppLink();qty.focus();}});
  updateWhatsAppLink();
