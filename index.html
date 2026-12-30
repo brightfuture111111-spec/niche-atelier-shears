@@ -542,7 +542,8 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
     return new File([blob],names[index],{type:blob.type||'image/jpeg'});
    }));
    if(!navigator.canShare({files:files}))throw new Error('Image sharing unavailable');
-   await navigator.share({files:files,title:'Niche Atelier Shears product enquiry',text:message.replace(/\\nProduct photos \(front and reverse\):\\n[\\s\\S]*$/,'\\n\\nProduct photos are attached.')});
+   const cleanMessage=message.split('\\nProduct photos (front and reverse):\\n')[0]+'\\n\\nProduct photos are attached.';
+   await navigator.share({files:files,title:'Niche Atelier Shears product enquiry',text:cleanMessage});
   }catch(error){
    if(error&&error.name==='AbortError')return;
    window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
