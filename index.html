@@ -361,8 +361,8 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 (()=> {
  const launcher=document.getElementById('naRobotLauncher'),panel=document.getElementById('naChatPanel'),close=document.getElementById('naChatClose'),body=document.getElementById('naChatBody'),form=document.getElementById('naChatForm'),input=document.getElementById('naChatInput'),voiceToggle=document.getElementById('naVoiceToggle');
  const voiceSupported='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
- let voiceEnabled=true;
- try{if(localStorage.getItem('naAssistantVoice')==='off')voiceEnabled=false;}catch(e){}
+ let voiceEnabled=false;
+ try{if(localStorage.getItem('naAssistantVoice')==='on')voiceEnabled=true;}catch(e){}
  function updateVoiceButton(){voiceToggle.textContent=voiceEnabled?'🔊 Voice on':'🔇 Voice off';voiceToggle.setAttribute('aria-pressed',String(voiceEnabled));}
  function speak(text){
   if(!voiceEnabled||!voiceSupported)return;
@@ -384,7 +384,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   updateVoiceButton();
   if(voiceEnabled)speak('Voice assistance is now on.');
  });
- const open=()=>{panel.hidden=false;launcher.setAttribute('aria-expanded','true');input.focus();speak('Hello! Welcome to Niche Atelier Shears. I can help with product information, wholesale and private-label enquiries. What would you like to know?')};
+ const open=()=>{panel.hidden=false;launcher.setAttribute('aria-expanded','true');input.focus();};
  const shut=()=>{panel.hidden=true;launcher.setAttribute('aria-expanded','false');if(voiceSupported)window.speechSynthesis.cancel();launcher.focus()};
  launcher.addEventListener('click',()=>panel.hidden?open():shut());close.addEventListener('click',shut);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)shut();});
