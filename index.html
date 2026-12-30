@@ -520,13 +520,34 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const own=(custom.value||'').trim();
   const message=mode&&mode.value==='custom'?(own||'Hello, I would like to enquire about this scissors model.')+details:automatic;
   link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+  link.dataset.shareMessage=message;
   custom.hidden=!(mode&&mode.value==='custom');
  }
  qty.addEventListener('input',updateWhatsAppLink);
  document.querySelectorAll('input[name="matteMessageMode"]').forEach(function(option){option.addEventListener('change',updateWhatsAppLink);});
  document.getElementById('matteCustomMessage').addEventListener('input',updateWhatsAppLink);
  qty.addEventListener('change',function(){if(!qty.value||Number(qty.value)<10)qty.value='10';updateWhatsAppLink();});
- link.addEventListener('click',function(event){if(!qty.value||Number(qty.value)<10){event.preventDefault();qty.value='10';updateWhatsAppLink();qty.focus();}});
+ link.addEventListener('click',async function(event){
+  if(!qty.value||Number(qty.value)<10){event.preventDefault();qty.value='10';updateWhatsAppLink();qty.focus();return;}
+  if(!navigator.share||!navigator.canShare||!window.File)return;
+  event.preventDefault();
+  const message=link.dataset.shareMessage||'Hello, I would like to enquire about the matte black barber scissors.';
+  try{
+   const urls=[front,reverse];
+   const names=['NAS-matte-black-scissors-front.jpeg','NAS-matte-black-scissors-reverse.jpeg'];
+   const files=await Promise.all(urls.map(async function(url,index){
+    const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+    if(!response.ok)throw new Error('Photo unavailable');
+    const blob=await response.blob();
+    return new File([blob],names[index],{type:blob.type||'image/jpeg'});
+   }));
+   if(!navigator.canShare({files:files}))throw new Error('Image sharing unavailable');
+   await navigator.share({files:files,title:'Niche Atelier Shears product enquiry',text:message.replace(/\\nProduct photos \(front and reverse\):\\n[\\s\\S]*$/,'\\n\\nProduct photos are attached.')});
+  }catch(error){
+   if(error&&error.name==='AbortError')return;
+   window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+  }
+ });
  updateWhatsAppLink();
 })();
 </script>
