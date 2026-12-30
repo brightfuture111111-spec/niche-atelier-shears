@@ -115,7 +115,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  <div class="intro-ui">
   <img class="intro-brand-mark" src="assets/nas-horizontal-logo.svg" alt="Niche Atelier Shears">
   <div class="intro-brand-caption">Precision · Performance · Professionalism</div>
-  <button class="sound-btn" id="soundToggle" type="button" aria-label="Turn welcome sound on" title="Turn welcome sound on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+  <button class="sound-btn" id="soundToggle" type="button" aria-label="Turn intro chime on" title="Turn intro chime on" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
   <a class="skip" href="#home" id="skipIntro">Enter website</a>
  </div>
 </div>
@@ -269,30 +269,14 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
    playClickSound();
  },true);
  const soundButton=document.getElementById('soundToggle');
- function updateSoundButton(){soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.setAttribute('aria-label',soundOn?'Turn welcome sound off':'Turn welcome sound on');soundButton.title=soundOn?'Turn welcome sound off':'Turn welcome sound on';soundButton.innerHTML=soundOn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';}
+ function updateSoundButton(){soundButton.setAttribute('aria-pressed',String(soundOn));soundButton.setAttribute('aria-label',soundOn?'Turn intro chime off':'Turn intro chime on');soundButton.title=soundOn?'Turn intro chime off':'Turn intro chime on';soundButton.innerHTML=soundOn?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';}
 
- let introWelcomeSpoken=false;
- function speakIntroWelcome(){
-   if(introWelcomeSpoken)return;
-   introWelcomeSpoken=true;
-   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
-   try{
-     window.speechSynthesis.cancel();
-     const greeting=new SpeechSynthesisUtterance('Welcome to Niche Atelier Shears. Professional barber and hairdressing shears, crafted for your business.');
-     greeting.lang='en-US';greeting.rate=.88;greeting.pitch=1.12;greeting.volume=1;
-     const voices=window.speechSynthesis.getVoices();
-     const preferred=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/female|samantha|zira|aria|jenny|ava|serena| victoria|susan|hazel|libby|sonia|google us english/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang)&&/female|woman/i.test(v.name))||voices.find(v=>/^en(-|_)?US/i.test(v.lang))||voices.find(v=>/^en(-|_)/i.test(v.lang));
-     if(preferred)greeting.voice=preferred;
-     window.speechSynthesis.speak(greeting);
 
-   }catch(e){}
- }
- soundButton.addEventListener('click',()=>{['pointerdown','keydown','touchstart'].forEach(type=>document.removeEventListener(type,enableSoundOnFirstInteraction));if(soundOn){soundOn=false;if('speechSynthesis' in window)window.speechSynthesis.cancel();}else{soundOn=true;playChime();speakIntroWelcome();}updateSoundButton();});
+ soundButton.addEventListener('click',()=>{['pointerdown','keydown','touchstart'].forEach(type=>document.removeEventListener(type,enableSoundOnFirstInteraction));if(soundOn){soundOn=false;if('speechSynthesis' in window)window.speechSynthesis.cancel();}else{soundOn=true;playChime();}updateSoundButton();});
  // Browsers block audio until a visitor interacts. Start the chime and welcome voice on the first tap or key press.
  function enableSoundOnFirstInteraction(event){
    if(event&&event.target&&event.target.closest&&event.target.closest('#soundToggle'))return;
    if(!soundOn){soundOn=true;playChime();}
-   speakIntroWelcome();
    ['pointerdown','keydown','touchstart'].forEach(type=>document.removeEventListener(type,enableSoundOnFirstInteraction));
  }
  ['pointerdown','keydown','touchstart'].forEach(type=>document.addEventListener(type,enableSoundOnFirstInteraction,{once:true,passive:true}));
