@@ -203,7 +203,9 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <label for="matteScissorSize">Choose your scissors size</label>
 <select id="matteScissorSize"><option value="Not selected">Select size</option><option value="6 inch">6 inch</option><option value="6.5 inch">6.5 inch</option><option value="Both 6 inch and 6.5 inch">Both sizes</option></select>
 <label for="matteScissorSteel">Choose your steel</label>
-<select id="matteScissorSteel"><option value="Not selected">Select steel option</option><option value="High-carbon steel">High-carbon steel</option><option value="410 stainless steel">410 stainless steel</option><option value="420J2 stainless steel">420J2 stainless steel</option><option value="Other steel grade (please advise)">Other steel grade / please advise</option></select>
+<select id="matteScissorSteel"><option value="Not selected">Select steel option</option><option value="High-carbon steel">High-carbon steel</option><option value="410 stainless steel">410 stainless steel</option><option value="420J2 stainless steel">420J2 stainless steel</option><option value="Other steel grade">Other steel grade</option></select>
+<label for="matteOtherSteel">Tell us which steel grade you want</label>
+<input id="matteOtherSteel" type="text" maxlength="160" placeholder="Enter your preferred steel grade..." autocomplete="off" hidden>
 </div></fieldset>
 <a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
 <small class="matte-wa-note">Your selected quantity and product details will be included in the WhatsApp message.</small>
@@ -542,8 +544,11 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const options=document.getElementById('matteCustomOptions');
   const size=document.getElementById('matteScissorSize').value;
   const steel=document.getElementById('matteScissorSteel').value;
+  const otherSteel=document.getElementById('matteOtherSteel');
+  const otherSteelValue=(otherSteel.value||'').trim();
+  const isOtherSteel=steel==='Other steel grade';
   const details='\n\nProduct: Matte Black Coated Professional Barber Scissors\nRequired quantity: '+quantity+' pieces.\nProduct photos (front and reverse):\n'+front+'\n'+reverse;
-  const selectedOptions='\nSelected size: '+size+'.\nSelected steel: '+steel+'.';
+  const selectedOptions='\\nSelected size: '+size+'.\\nSelected steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
   const automatic='Hello Niche Atelier Shears, I am interested in buying your Matte Black Coated Professional Barber Scissors. Please share the price, availability and details.'+details+'\n\nPlease guide me with the quotation and shipping details.';
   const own=(custom.value||'').trim();
   const message=isCustom?(own||'Hello, I would like to enquire about this scissors model.')+selectedOptions+details:automatic;
@@ -551,13 +556,30 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   link.dataset.shareMessage=message;
   custom.hidden=!isCustom;
   options.hidden=!isCustom;
+  otherSteel.hidden=!(isCustom&&isOtherSteel);
+  otherSteel.required=!!(isCustom&&isOtherSteel);
  }
  qty.addEventListener('input',updateWhatsAppLink);
  document.querySelectorAll('input[name="matteMessageMode"]').forEach(function(option){option.addEventListener('change',updateWhatsAppLink);});
  document.getElementById('matteCustomMessage').addEventListener('input',updateWhatsAppLink);
+ document.getElementById('matteScissorSteel').addEventListener('change',updateWhatsAppLink);
+ document.getElementById('matteOtherSteel').addEventListener('input',updateWhatsAppLink);
  qty.addEventListener('change',function(){if(!qty.value||Number(qty.value)<10)qty.value='10';updateWhatsAppLink();});
  link.addEventListener('click',async function(event){
   if(!qty.value||Number(qty.value)<10){event.preventDefault();qty.value='10';updateWhatsAppLink();qty.focus();return;}
+  const steelSelect=document.getElementById('matteScissorSteel');
+  const otherSteel=document.getElementById('matteOtherSteel');
+  const mode=document.querySelector('input[name="matteMessageMode"]:checked');
+  if(mode&&mode.value==='custom'&&steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
+   event.preventDefault();
+   otherSteel.hidden=false;
+   otherSteel.required=true;
+   otherSteel.setCustomValidity('Please enter your preferred steel grade.');
+   otherSteel.reportValidity();
+   otherSteel.focus();
+   return;
+  }
+  otherSteel.setCustomValidity('');
   if(!navigator.share||!navigator.canShare||!window.File)return;
   event.preventDefault();
   const message=link.dataset.shareMessage||'Hello, I would like to enquire about the matte black barber scissors.';
