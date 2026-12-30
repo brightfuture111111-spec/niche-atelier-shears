@@ -46,6 +46,32 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}.reveal.in{opacity:1;transform:translateY(0)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.monogram{min-height:350px;display:grid;place-items:center;border:1px solid #3b3326;background:radial-gradient(ellipse,#282116,#0b0c11 70%);position:relative;overflow:hidden}.monogram:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #d5ae6844;border-radius:50%;box-shadow:0 0 0 30px #d5ae680c,0 0 0 70px #d5ae6808}.monogram img{position:relative;width:min(82%,310px);height:auto;filter:drop-shadow(0 10px 26px #0009)}.monogram b{font:italic 140px Georgia,serif;color:#d5ae6845}.monogram small{position:absolute;bottom:20px;color:var(--gold);font-size:9px;letter-spacing:4px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.value{border-top:1px solid var(--gold);padding-top:14px}.value b{display:block;color:var(--gold);font:24px Georgia,serif}.value small{color:#aaa;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+
+/* Separate photo-first product catalogue */
+.product-listings{background:#0c0d13;border-top:1px solid #302b32;border-bottom:1px solid #302b32;padding:76px 0}
+.listing-rail{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8d7045 #171820}
+.listing-card{flex:0 0 min(330px,82vw);min-width:0;scroll-snap-align:start;display:block;text-align:left;padding:12px;border:1px solid #3b3540;background:linear-gradient(145deg,#191a23,#0e0f15);color:var(--silver);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.listing-card:hover,.listing-card:focus-visible{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 28px #0008;outline:none}
+.listing-card-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:205px}
+.listing-card-photos img{display:block;width:100%;height:100%;min-width:0;object-fit:contain;padding:6px;background:#090a0f;border:1px solid #302c34}
+.listing-card-name{display:block;padding:13px 5px 5px;font:22px/1.25 Georgia,serif;color:#f0e8da}
+.listing-card-hint{display:block;padding:0 5px 4px;color:#b6a17d;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.nas-listing-modal{position:fixed;inset:0;z-index:1500;display:flex;align-items:center;justify-content:center;padding:18px;background:#050609ed}
+.nas-listing-modal[hidden]{display:none}
+.nas-listing-panel{position:relative;width:min(760px,100%);max-height:min(90vh,900px);overflow:auto;padding:26px;border:1px solid #9a7848;background:#11131b;box-shadow:0 20px 70px #000c}
+.nas-listing-close{position:sticky;float:right;top:0;z-index:2;width:42px;height:42px;border:1px solid #8c7048;border-radius:50%;background:#171820;color:#f0d9ad;font-size:27px;line-height:1;cursor:pointer}
+.nas-listing-panel h2{font:400 clamp(28px,5vw,40px)/1.15 Georgia,serif;margin:8px 52px 18px 0;color:#f0e8da}
+.nas-listing-detail-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 22px}
+.nas-listing-detail-photos figure{margin:0;min-width:0;border:1px solid #39343a;background:#090a0f}
+.nas-listing-detail-photos img{display:block;width:100%;height:clamp(180px,34vw,300px);object-fit:contain;padding:8px;cursor:zoom-in}
+.nas-listing-detail-photos figcaption{padding:7px;text-align:center;color:#c9b58f;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.nas-listing-specs{list-style:none;margin:0 0 22px;padding:0}
+.nas-listing-specs li{padding:10px 0;border-top:1px solid #302c34;color:#d0cbc2;font-size:14px}
+.nas-listing-specs strong{display:block;color:var(--gold);font-size:10px;letter-spacing:1.2px;text-transform:uppercase}
+.nas-listing-enquire{display:inline-block;margin:4px 0 0;background:var(--gold);color:#090a0d;border:1px solid var(--gold);padding:13px 18px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.nas-listing-enquire:hover{background:#f0d49a}
+@media(max-width:600px){.product-listings{padding:62px 0}.listing-card{flex-basis:min(290px,84vw)}.listing-card-photos{height:180px}.nas-listing-modal{padding:10px}.nas-listing-panel{padding:17px;max-height:92vh}.nas-listing-detail-photos{gap:7px}.nas-listing-detail-photos img{height:clamp(150px,42vw,230px);padding:4px}}
+
 .products{background:linear-gradient(#101119,#090a0f)}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.product{border:1px solid #33303a;background:linear-gradient(145deg,#191a23,#0e0f15);padding:23px;min-height:365px;transition:.35s;position:relative;overflow:hidden}.product:hover{transform:translateY(-7px);border-color:#c5a15f;box-shadow:0 18px 40px #0008}.product-art{height:145px;display:grid;place-items:center}.product-art svg{width:165px;height:130px;filter:drop-shadow(0 9px 12px #000);transition:transform .4s}.product:hover svg{transform:scale(1.07) rotate(-4deg)}
 .product-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:178px;margin:-3px 0 17px}
 .product-photo-pair figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:1px solid #39343a;background:#090a0f}
@@ -167,7 +193,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   <a class="skip" href="#home" id="skipIntro">Enter website</a>
  </div>
 </div>
-<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Niche Atelier Shears home"><img class="brand-logo" src="assets/nas-horizontal-logo.svg" alt="Niche Atelier Shears horizontal logo"></a><nav><a href="#about">Our brand</a><a href="#products">Products</a><a href="#oem">OEM / Private label</a><a href="#credentials">Credentials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#contact">Trade enquiry</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home" aria-label="Niche Atelier Shears home"><img class="brand-logo" src="assets/nas-horizontal-logo.svg" alt="Niche Atelier Shears horizontal logo"></a><nav><a href="#about">Our brand</a><a href="#catalogue">Product listings</a><a href="#products">Manufacturing range</a><a href="#oem">OEM / Private label</a><a href="#credentials">Credentials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a class="nav-cta" href="#contact">Trade enquiry</a></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap"><div class="hero-copy">
 <div class="eyebrow">Professional scissors · Sialkot, Pakistan</div>
@@ -179,6 +205,12 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 520 420" fill="none" role="presentation"><defs><linearGradient id="shearSteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#cfd2d6"/><stop offset=".48" stop-color="#626a75"/><stop offset=".72" stop-color="#eef0f2"/><stop offset="1" stop-color="#9b8056"/></linearGradient><linearGradient id="shearEdge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#d8b36b" stop-opacity=".7"/></linearGradient><linearGradient id="shearGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4dfb2"/><stop offset=".45" stop-color="#b78b4d"/><stop offset="1" stop-color="#72502d"/></linearGradient><filter id="shearShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#shearShadow)" transform="rotate(-9 260 215)"><g class="shear-arm shear-arm-left"><path d="M260 215C239 173 191 86 119 29C108 20 94 28 100 42C132 117 185 185 245 229Z" fill="url(#shearSteel)" stroke="#f5f0e7" stroke-width="2"/><path d="M252 205C207 133 158 75 111 38" stroke="url(#shearEdge)" stroke-width="3" stroke-linecap="round"/><path d="M255 221C229 262 210 303 207 345C205 379 174 397 143 382C111 367 101 325 121 297C145 263 202 237 255 221Z" fill="url(#shearSteel)" stroke="#c8a46a" stroke-width="3"/><path d="M139 305C157 286 184 272 216 258C232 286 222 333 201 355C181 376 149 365 139 343C133 331 133 317 139 305Z" fill="#11131a" stroke="url(#shearGold)" stroke-width="7"/><path d="M151 303C168 289 187 280 207 272" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></g><g class="shear-arm shear-arm-right"><path d="M260 215C281 173 329 86 401 29C412 20 426 28 420 42C388 117 335 185 275 229Z" fill="url(#shearSteel)" stroke="#f5f0e7" stroke-width="2"/><path d="M268 205C313 133 362 75 409 38" stroke="url(#shearEdge)" stroke-width="3" stroke-linecap="round"/><path d="M265 221C291 262 310 303 313 345C315 379 346 397 377 382C409 367 419 325 399 297C375 263 318 237 265 221Z" fill="url(#shearSteel)" stroke="#c8a46a" stroke-width="3"/><path d="M381 305C364 289 336 280 313 272C288 286 298 333 319 355C339 376 371 365 381 343C387 331 387 317 381 305Z" fill="#11131a" stroke="url(#shearGold)" stroke-width="7"/><path d="M369 303C352 289 333 280 313 272" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/></g><circle cx="260" cy="215" r="16" fill="#171820" stroke="url(#shearGold)" stroke-width="7"/><circle cx="260" cy="215" r="5" fill="#f4dfb2"/><path d="M251 205L269 225" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/></g></svg></div>
 </section>
 <section id="about"><div class="wrap about-grid"><div class="monogram reveal"><img src="assets/nas-logo.svg?v=2" alt="Niche Atelier Shears official NAS logo"></div><div class="about reveal"><div class="eyebrow">About Niche Atelier Shears · Established 2008</div><h2>From hands-on craftsmanship<br><span style="color:var(--gold)">to global manufacturing.</span></h2><p>Established in 2008 in Sialkot, Pakistan, Niche Atelier Shears (NAS) has grown from hands-on traditional scissors-making into an experienced manufacturing partner for customers around the world. Our journey is rooted in practical craftsmanship, years of industry experience and a commitment to continually meeting the needs of professional buyers.</p><p>We manufacture a wide range of scissors, with a particular specialization in professional barber scissors. We work to international standards and bring together experienced people, flexible production planning and scalable manufacturing resources to respond to a variety of specifications and demanding order requirements.</p><p>From product development discussions to OEM and private-label projects, we aim to build dependable, long-term partnerships with importers, wholesalers, distributors and brands. Our export markets include the United Kingdom, the United States, Germany and other international destinations.</p><div class="values"><div class="value"><b>2008</b><small>Established in Sialkot</small></div><div class="value"><b>OEM</b><small>Private label solutions</small></div><div class="value"><b>Global</b><small>International markets</small></div></div></div></div></section>
+<section class="product-listings" id="catalogue" aria-labelledby="catalogue-title"><div class="wrap"><div class="head reveal"><div class="eyebrow">Browse our products</div><h2 id="catalogue-title">Product listings</h2><p>Browse product photographs below. Select a listing to open its specifications and enquiry details.</p></div><div class="listing-rail" aria-label="Horizontally scrolling product listings">
+<button class="listing-card reveal" type="button" id="nasMatteListingOpen" aria-haspopup="dialog" aria-controls="nasMatteListingDetails">
+ <span class="listing-card-photos"><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg" alt="Matte black coated barber scissors, front view" loading="lazy"><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg" alt="Matte black coated barber scissors, reverse view" loading="lazy"></span>
+ <span class="listing-card-name">Matte Black Coated Barber Scissors</span><span class="listing-card-hint">Tap to view product details</span>
+</button>
+</div></div></section>
 <section class="products" id="products"><div class="wrap"><div class="head reveal"><div class="eyebrow">Our manufacturing range</div><h2>Scissors for many crafts.<br><span style="color:var(--gold)">Barber shears at our core.</span></h2><p>Explore our featured matte-black coated professional barber scissors, shown from both sides, alongside the wider NAS manufacturing range. Contact us for model availability, wholesale quantities and custom requirements.</p></div><div class="product-grid"><article class="product reveal product-featured">
 <div class="product-photo-pair">
  <figure><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg" alt="Matte black coated professional barber scissors — front view" loading="lazy"><figcaption>Front view</figcaption></figure>
@@ -509,7 +541,54 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  document.addEventListener('visibilitychange',syncPlayback);
 })();
 </script>
+<div class="nas-listing-modal" id="nasMatteListingDetails" role="dialog" aria-modal="true" aria-labelledby="nasMatteListingTitle" aria-hidden="true" hidden>
+ <div class="nas-listing-panel">
+  <button class="nas-listing-close" type="button" id="nasMatteListingClose" aria-label="Close product details">×</button>
+  <div class="eyebrow">NAS product details</div>
+  <h2 id="nasMatteListingTitle">Matte Black Coated Barber Scissors</h2>
+  <div class="nas-listing-detail-photos product-photo-pair">
+   <figure><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg" alt="Matte black coated professional barber scissors — front view" loading="lazy"><figcaption>Front view · Tap to enlarge</figcaption></figure>
+   <figure><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg" alt="Matte black coated professional barber scissors — reverse view" loading="lazy"><figcaption>Reverse view · Tap to enlarge</figcaption></figure>
+  </div>
+  <ul class="nas-listing-specs">
+   <li><strong>Product</strong>Professional barber scissors with a refined matte-black coated finish.</li>
+   <li><strong>Steel options</strong>High-carbon steel, 410 stainless steel and 420J2 stainless steel. Other grades can be discussed on request.</li>
+   <li><strong>Available sizes</strong>6 inch and 6.5 inch.</li>
+   <li><strong>Finish</strong>Matte black coating.</li>
+   <li><strong>Wholesale enquiries</strong>Share your required quantity, preferred size and steel grade with our team for a quotation.</li>
+  </ul>
+  <a class="nas-listing-enquire" id="nasMatteListingEnquire" href="#matteScissorQty">Choose options &amp; enquire</a>
+ </div>
+</div>
 <div class="nas-photo-viewer" id="nasPhotoViewer" role="dialog" aria-modal="true" aria-label="Product photo viewer" aria-hidden="true"><button type="button" id="nasPhotoViewerClose" aria-label="Close enlarged photo">×</button><img id="nasPhotoViewerImage" alt=""><p>Pinch to zoom · Tap × or press Escape to close</p></div>
+<script>
+(()=> {
+ const openButton=document.getElementById('nasMatteListingOpen');
+ const modal=document.getElementById('nasMatteListingDetails');
+ const closeButton=document.getElementById('nasMatteListingClose');
+ const enquireLink=document.getElementById('nasMatteListingEnquire');
+ if(!openButton||!modal||!closeButton||!enquireLink)return;
+ let previousFocus=null;
+ function openDetails(){
+  previousFocus=document.activeElement;
+  modal.hidden=false;
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  closeButton.focus();
+ }
+ function closeDetails(restoreFocus=true){
+  modal.hidden=true;
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  if(restoreFocus&&previousFocus)previousFocus.focus();
+ }
+ openButton.addEventListener('click',openDetails);
+ closeButton.addEventListener('click',()=>closeDetails());
+ modal.addEventListener('click',event=>{if(event.target===modal)closeDetails();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.hidden)closeDetails();});
+ enquireLink.addEventListener('click',()=>closeDetails(false));
+})();
+</script>
 <script>
 (()=>{
  const viewer=document.getElementById('nasPhotoViewer'),photo=document.getElementById('nasPhotoViewerImage'),close=document.getElementById('nasPhotoViewerClose');
