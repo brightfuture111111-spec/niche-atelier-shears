@@ -50,6 +50,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 .product-photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;height:178px;margin:-3px 0 17px}
 .product-photo-pair figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border:1px solid #39343a;background:#090a0f}
 .product-photo-pair img{display:block;width:100%;height:145px;object-fit:contain;padding:5px}
+.product-photo-pair img{cursor:zoom-in;transition:transform .2s ease}.product-photo-pair img:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}.photo-examine-hint{margin:-8px 0 15px;color:#b9a47e;font-size:10px;letter-spacing:.5px;text-align:center}.nas-photo-viewer{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:24px;background:#050609f5;touch-action:pan-x pan-y}.nas-photo-viewer.is-open{display:flex}.nas-photo-viewer img{display:block;max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;box-shadow:0 12px 50px #000;touch-action:pan-x pan-y pinch-zoom}.nas-photo-viewer button{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border:1px solid #b89251;border-radius:50%;background:#171820;color:#f3dfb8;font-size:28px;line-height:1;cursor:pointer}.nas-photo-viewer p{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:0;text-align:center;color:#e8dfd0;font-size:12px;text-shadow:0 2px 8px #000}@media(max-width:600px){.nas-photo-viewer{padding:12px}.nas-photo-viewer img{max-width:100%;max-height:84vh}}
 .product-photo-pair figcaption{width:100%;padding:5px 4px;text-align:center;color:#c9b58f;font-size:9px;letter-spacing:1px;text-transform:uppercase;background:#11131b}
 .product-featured{border-color:#8b7045;min-height:0}
 .product-specs{list-style:none;padding:0;margin:12px 0 6px}
@@ -183,6 +184,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  <figure><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg" alt="Matte black coated professional barber scissors — front view" loading="lazy"><figcaption>Front view</figcaption></figure>
  <figure><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg" alt="Matte black coated professional barber scissors — reverse view" loading="lazy"><figcaption>Reverse view</figcaption></figure>
 </div>
+<p class="photo-examine-hint">Tap either photo to view it larger · Pinch to zoom</p>
 <span class="sku">FEATURED MODEL · MATTE BLACK</span>
 <h3>Matte Black Coated Barber Scissors</h3>
 <p>Professional barber scissors with a refined matte-black finish and super-cut performance. Available in 6-inch and 6.5-inch sizes.</p>
@@ -496,6 +498,21 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  },{threshold:[0,0.15,0.35]});
  observer.observe(videoSection);
  document.addEventListener('visibilitychange',syncPlayback);
+})();
+</script>
+<div class="nas-photo-viewer" id="nasPhotoViewer" role="dialog" aria-modal="true" aria-label="Product photo viewer" aria-hidden="true"><button type="button" id="nasPhotoViewerClose" aria-label="Close enlarged photo">×</button><img id="nasPhotoViewerImage" alt=""><p>Pinch to zoom · Tap × or press Escape to close</p></div>
+<script>
+(()=>{
+ const viewer=document.getElementById('nasPhotoViewer'),photo=document.getElementById('nasPhotoViewerImage'),close=document.getElementById('nasPhotoViewerClose');
+ if(!viewer||!photo||!close)return;
+ let lastFocus=null;
+ document.querySelectorAll('.product-photo-pair img').forEach(img=>{
+  img.setAttribute('tabindex','0');img.setAttribute('role','button');img.setAttribute('aria-label',img.alt+' — open enlarged photo');
+  const open=()=>{lastFocus=img;photo.src=img.currentSrc||img.src;photo.alt=img.alt;viewer.classList.add('is-open');viewer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();};
+  img.addEventListener('click',open);img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+ });
+ function shut(){viewer.classList.remove('is-open');viewer.setAttribute('aria-hidden','true');photo.removeAttribute('src');document.body.style.overflow='';if(lastFocus)lastFocus.focus();}
+ close.addEventListener('click',shut);viewer.addEventListener('click',e=>{if(e.target===viewer)shut();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('is-open'))shut();});
 })();
 </script>
 <a class="nas-floating-contact" href="https://wa.me/923426201706" target="_blank" rel="noopener" aria-label="WhatsApp us — Chat with Niche Atelier Shears on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.3ZM12.1 21.6c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 1 1 8.1 4.7Zm5.3-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>WhatsApp us</a>
