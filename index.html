@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Niche Atelier Shears is an international scissors exporter with a production house in Pakistan. Explore professional barber scissors, wholesale, OEM and private-label supply.">
+<meta name="description" content="Professional barber scissors from NAS, an international exporter with a production house in Pakistan. Explore wholesale, OEM and private-label enquiries.">
 <meta name="keywords" content="matte black barber scissors, black coated barber shears, professional barber scissors, high carbon steel scissors, 410 stainless steel shears, 420J2 barber scissors, 6 inch barber scissors, 6.5 inch barber scissors, scissors manufacturer Sialkot Pakistan, OEM scissors, wholesale shears">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://brightfuture111111-spec.github.io/niche-atelier-shears/">
@@ -616,13 +616,13 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const isOtherSteel=steel==='Other steel grade';
   const details='\n\nProduct: Matte Black Coated Professional Barber Scissors\nRequired quantity: '+quantity+' pieces.\nProduct photos (front and reverse):\n'+front+'\n'+reverse;
   const selectedOptions='\nSelected size: '+size+'.\nSelected steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
-  const automatic='Hello Niche Atelier Shears, I am interested in buying your Matte Black Coated Professional Barber Scissors. Please share the price, availability and details.'+details+'\n\nPlease guide me with the quotation and shipping details.';
+  const automatic='Hello Niche Atelier Shears, I am interested in your Matte Black Coated Professional Barber Scissors.'+selectedOptions+details+'\n\nPlease share the price, availability, quotation and shipping details.';
   const own=(custom.value||'').trim();
   const message=isCustom?(own||'Hello, I would like to enquire about this scissors model.')+selectedOptions+details:automatic;
   link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
   link.dataset.shareMessage=message;
   custom.hidden=!isCustom;
-  options.hidden=!isCustom;
+  options.hidden=false;
   otherSteel.hidden=!(isCustom&&isOtherSteel);
   otherSteel.required=!!(isCustom&&isOtherSteel);
  }
