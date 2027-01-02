@@ -590,11 +590,11 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const otherSteel=document.getElementById('matteOtherSteel');
   const otherSteelValue=(otherSteel.value||'').trim();
   const isOtherSteel=steel==='Other steel grade';
-   const productDetails='\\n\\n*PRODUCT: MATTE BLACK COATED PROFESSIONAL BARBER SCISSORS*';
-  const selectedOptions='\\nSelected size: '+size+'.\\nSelected steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
-  const automatic='Hello Niche Atelier Shears, I am interested in your Matte Black Coated Professional Barber Scissors.'+selectedOptions+'\\nRequired quantity: '+quantity+' pieces.'+productDetails+'\\n\\nPlease share the price, availability, quotation and shipping details.';
+   const productDetails='\n\n*PRODUCT: MATTE BLACK COATED PROFESSIONAL BARBER SCISSORS*';
+   const selectedOptions='\nOrder details:\n• Preferred size: '+size+'\n• Preferred steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
+   const automatic='Hello Niche Atelier Shears,\n\nI would like to request a quotation for the following product:'+productDetails+selectedOptions+'\n• Required quantity: '+quantity+' pieces.\n\nPlease share your best price, availability and shipping details.\n\nThank you.';
   const own=(custom.value||'').trim();
-  const message=isCustom?(own||'Hello, I would like to enquire about this scissors model.')+productDetails:automatic;
+   const message=isCustom?(own||'Hello Niche Atelier Shears, I would like to enquire about your scissors.')+'\n\n'+productDetails:automatic;
   link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
   link.dataset.shareMessage=message;
   custom.hidden=!isCustom;
