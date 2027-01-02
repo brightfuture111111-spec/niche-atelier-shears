@@ -519,7 +519,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <input id="matteOtherSteel" type="text" maxlength="160" placeholder="Enter your preferred steel grade..." autocomplete="off" hidden>
 </div></fieldset>
 <a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-<small class="matte-wa-note">This opens a direct chat with Niche Atelier Shears (+92 342 6201706) with your enquiry message ready. Product photo links are included for reference; you can attach the original photos in WhatsApp if needed.</small>
+<small class="matte-wa-note">This opens a direct chat with Niche Atelier Shears (+92 342 6201706) with your enquiry message ready. The product name is included for easy reference.</small>
 </div></div>
  </div>
 </div>
@@ -568,38 +568,13 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <script>
 (()=>{const form=document.getElementById('nasEnquiryForm');if(!form)return;form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const subject=encodeURIComponent('NAS Website Enquiry — '+data.get('interest'));const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\nCountry: '+(data.get('country')||'Not provided')+'\nEnquiry type: '+data.get('interest')+'\n\nMessage:\n'+data.get('message'));window.location.href='mailto:brightfuture111111@gmail.com?subject='+subject+'&body='+body;});})();
 </script>
-<script>
-(()=> {
- const front='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg';
- const reverse='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg';
- window.nasProductPhotoFiles=null;
- async function preloadProductPhotos(){
-  try{
-   const urls=[front,reverse];
-   const names=['NAS-matte-black-scissors-front.jpeg','NAS-matte-black-scissors-reverse.jpeg'];
-   const files=await Promise.all(urls.map(async(url,index)=>{
-    const response=await fetch(url,{mode:'cors',cache:'force-cache'});
-    if(!response.ok)throw new Error('Product photo could not be loaded');
-    const blob=await response.blob();
-    return new File([blob],names[index],{type:blob.type||'image/jpeg'});
-   }));
-   window.nasProductPhotoFiles=files;
-  }catch(error){
-   window.nasProductPhotoFiles=null;
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preloadProductPhotos,{once:true});
- else preloadProductPhotos();
-})();
-</script>
+
 <script>
 (function(){
  const qty=document.getElementById('matteScissorQty');
  const link=document.getElementById('matteScissorWhatsApp');
  if(!qty||!link)return;
  const phone='923426201706';
- const front='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg';
- const reverse='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg';
  function updateWhatsAppLink(){
   const mode=document.querySelector('input[name="matteMessageMode"]:checked');
   const custom=document.getElementById('matteCustomMessage');
@@ -615,7 +590,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const otherSteel=document.getElementById('matteOtherSteel');
   const otherSteelValue=(otherSteel.value||'').trim();
   const isOtherSteel=steel==='Other steel grade';
-  const productDetails='\\n\\nProduct: Matte Black Coated Professional Barber Scissors.\\nProduct photos (front and reverse):\\n'+front+'\\n'+reverse;
+   const productDetails='\\n\\nProduct: Matte Black Coated Professional Barber Scissors.';
   const selectedOptions='\\nSelected size: '+size+'.\\nSelected steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
   const automatic='Hello Niche Atelier Shears, I am interested in your Matte Black Coated Professional Barber Scissors.'+selectedOptions+'\\nRequired quantity: '+quantity+' pieces.'+productDetails+'\\n\\nPlease share the price, availability, quotation and shipping details.';
   const own=(custom.value||'').trim();
