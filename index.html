@@ -518,8 +518,8 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <label for="matteOtherSteel">Tell us which steel grade you want</label>
 <input id="matteOtherSteel" type="text" maxlength="160" placeholder="Enter your preferred steel grade..." autocomplete="off" hidden>
 </div></fieldset>
-<a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-<small class="matte-wa-note">Your selected quantity and product details will be included in the WhatsApp message.</small>
+<a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Share photos &amp; enquire on WhatsApp</a>
+<small class="matte-wa-note">Your product photos and enquiry message will be shared. Select WhatsApp Business in the Android share menu, then press Send.</small>
 </div></div>
  </div>
 </div>
@@ -567,6 +567,30 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <a class="nas-floating-contact" href="https://wa.me/923426201706" target="_blank" rel="noopener" aria-label="WhatsApp us — Chat with Niche Atelier Shears on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.3ZM12.1 21.6c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 1 1 8.1 4.7Zm5.3-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>WhatsApp us</a>
 <script>
 (()=>{const form=document.getElementById('nasEnquiryForm');if(!form)return;form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const subject=encodeURIComponent('NAS Website Enquiry — '+data.get('interest'));const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\nCountry: '+(data.get('country')||'Not provided')+'\nEnquiry type: '+data.get('interest')+'\n\nMessage:\n'+data.get('message'));window.location.href='mailto:brightfuture111111@gmail.com?subject='+subject+'&body='+body;});})();
+</script>
+<script>
+(()=> {
+ const front='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg';
+ const reverse='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg';
+ window.nasProductPhotoFiles=null;
+ async function preloadProductPhotos(){
+  try{
+   const urls=[front,reverse];
+   const names=['NAS-matte-black-scissors-front.jpeg','NAS-matte-black-scissors-reverse.jpeg'];
+   const files=await Promise.all(urls.map(async(url,index)=>{
+    const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+    if(!response.ok)throw new Error('Product photo could not be loaded');
+    const blob=await response.blob();
+    return new File([blob],names[index],{type:blob.type||'image/jpeg'});
+   }));
+   window.nasProductPhotoFiles=files;
+  }catch(error){
+   window.nasProductPhotoFiles=null;
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preloadProductPhotos,{once:true});
+ else preloadProductPhotos();
+})();
 </script>
 <script>
 (function(){
@@ -634,20 +658,24 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
    return;
   }
   otherSteel.setCustomValidity('');
-  if(!navigator.share||!navigator.canShare||!window.File)return;
+  if(!navigator.share||!navigator.canShare||!window.File){
+   return;
+  }
+  // The files are preloaded before the customer taps, so the native share
+  // sheet can be opened directly inside the original user gesture.
   event.preventDefault();
   const message=link.dataset.shareMessage||'Hello, I would like to enquire about the matte black barber scissors.';
+  if(!window.nasProductPhotoFiles||window.nasProductPhotoFiles.length!==2){
+   window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+   return;
+  }
   try{
-   const urls=[front,reverse];
-   const names=['NAS-matte-black-scissors-front.jpeg','NAS-matte-black-scissors-reverse.jpeg'];
-   const files=await Promise.all(urls.map(async function(url,index){
-    const response=await fetch(url,{mode:'cors',cache:'force-cache'});
-    if(!response.ok)throw new Error('Photo unavailable');
-    const blob=await response.blob();
-    return new File([blob],names[index],{type:blob.type||'image/jpeg'});
-   }));
-   if(!navigator.canShare({files:files}))throw new Error('Image sharing unavailable');
-   const cleanMessage=message.split('\nProduct photos (front and reverse):\n')[0]+'\n\nProduct photos are attached.';
+   const files=window.nasProductPhotoFiles;
+   if(!navigator.canShare({files:files})){
+    window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+    return;
+   }
+   const cleanMessage=message.split('\\nProduct photos (front and reverse):\\n')[0]+'\\n\\nProduct photos are attached.';
    await navigator.share({files:files,title:'Niche Atelier Shears product enquiry',text:cleanMessage});
   }catch(error){
    if(error&&error.name==='AbortError')return;
