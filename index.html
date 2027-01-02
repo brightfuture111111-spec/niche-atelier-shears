@@ -518,8 +518,8 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <label for="matteOtherSteel">Tell us which steel grade you want</label>
 <input id="matteOtherSteel" type="text" maxlength="160" placeholder="Enter your preferred steel grade..." autocomplete="off" hidden>
 </div></fieldset>
-<a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Share photos &amp; enquire on WhatsApp</a>
-<small class="matte-wa-note">Your product photos and enquiry message will be shared. Select WhatsApp Business in the Android share menu, then press Send.</small>
+<a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+<small class="matte-wa-note">This opens a direct chat with Niche Atelier Shears (+92 342 6201706) with your enquiry message ready. Product photo links are included for reference; you can attach the original photos in WhatsApp if needed.</small>
 </div></div>
  </div>
 </div>
@@ -633,59 +633,32 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  document.getElementById('matteScissorSteel').addEventListener('change',updateWhatsAppLink);
  document.getElementById('matteOtherSteel').addEventListener('input',updateWhatsAppLink);
  qty.addEventListener('change',updateWhatsAppLink);
- link.addEventListener('click',async function(event){
+ link.addEventListener('click',function(event){
   const mode=document.querySelector('input[name="matteMessageMode"]:checked');
   const isCustom=!!(mode&&mode.value==='custom');
-  if(!isCustom){
-   const enteredQuantity=qty.value.trim()===''?NaN:Number(qty.value);
-   if(!Number.isFinite(enteredQuantity)||enteredQuantity<10||!Number.isInteger(enteredQuantity)){
-    event.preventDefault();
-    const quantityError=document.getElementById('matteScissorQtyError');
-    quantityError.textContent='Please enter the minimum order of 10–15 pieces (at least 10 pieces).';
-    quantityError.style.display='block';
-    qty.setAttribute('aria-invalid','true');
-    qty.focus();
-    return;
-   }
-   qty.removeAttribute('aria-invalid');
-   const steelSelect=document.getElementById('matteScissorSteel');
-   const otherSteel=document.getElementById('matteOtherSteel');
-   if(steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
-    event.preventDefault();
-    otherSteel.hidden=false;
-    otherSteel.required=true;
-    otherSteel.setCustomValidity('Please enter your preferred steel grade.');
-    otherSteel.reportValidity();
-    otherSteel.focus();
-    return;
-   }
-   otherSteel.setCustomValidity('');
+  if(isCustom)return;
+  const enteredQuantity=qty.value.trim()===''?NaN:Number(qty.value);
+  if(!Number.isFinite(enteredQuantity)||enteredQuantity<10||!Number.isInteger(enteredQuantity)){
+   event.preventDefault();
+   const quantityError=document.getElementById('matteScissorQtyError');
+   quantityError.textContent='Please enter the minimum order of 10–15 pieces (at least 10 pieces).';
+   quantityError.style.display='block';
+   qty.setAttribute('aria-invalid','true');
+   qty.focus();
+   return;
+  }
+  qty.removeAttribute('aria-invalid');
+  if(steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
+   event.preventDefault();
+   otherSteel.hidden=false;
+   otherSteel.required=true;
+   otherSteel.setCustomValidity('Please enter your preferred steel grade.');
+   otherSteel.reportValidity();
+   otherSteel.focus();
+   return;
   }
   otherSteel.setCustomValidity('');
-  if(!navigator.share||!navigator.canShare||!window.File){
-   return;
-  }
-  // The files are preloaded before the customer taps, so the native share
-  // sheet can be opened directly inside the original user gesture.
-  event.preventDefault();
-  const message=link.dataset.shareMessage||'Hello, I would like to enquire about the matte black barber scissors.';
-  if(!window.nasProductPhotoFiles||window.nasProductPhotoFiles.length!==2){
-   window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-   return;
-  }
-  try{
-   const files=window.nasProductPhotoFiles;
-   if(!navigator.canShare({files:files})){
-    window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-    return;
-   }
-   const cleanMessage=message.split('\\nProduct photos (front and reverse):\\n')[0]+'\\n\\nProduct photos are attached.';
-   await navigator.share({files:files,title:'Niche Atelier Shears product enquiry',text:cleanMessage});
-  }catch(error){
-   if(error&&error.name==='AbortError')return;
-   window.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-  }
- });
+ }););
  updateWhatsAppLink();
 })();
 </script>
