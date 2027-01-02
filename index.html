@@ -236,11 +236,12 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 .factory-photo img{display:block;width:100%;height:clamp(220px,32vw,390px);object-fit:cover;transition:transform .5s ease}
 .factory-photo:hover img{transform:scale(1.035)}
 .factory-photo figcaption{padding:12px 15px;color:#e7d5b3;font:18px Georgia,serif;background:#11131b}
-.factory-video-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}.factory-video{display:grid;grid-template-columns:1fr;gap:16px;align-content:start;padding:22px;border:1px solid #51432d;background:#101117}
-.factory-video h3{font:28px Georgia,serif;font-weight:400;margin:8px 0}
+.factory-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:32px;align-items:start}.factory-video{display:grid;grid-template-columns:1fr;gap:14px;align-content:start;min-width:0;padding:22px;border:1px solid #6a573b;background:linear-gradient(145deg,#171820,#0d0e14);box-shadow:0 14px 34px #0006}
+.factory-video h3{font:28px Georgia,serif;font-weight:400;margin:8px 0;color:#f0e8da}
 .factory-video p{color:#aaa}
-.factory-video video{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#050608}
-@media(max-width:650px){.factory-grid{grid-template-columns:1fr}.factory-video-grid{grid-template-columns:1fr}.factory-video{padding:15px}}
+.factory-video video{display:block;width:min(100%,430px);height:auto;max-height:min(76vh,760px);aspect-ratio:9/16;object-fit:contain;object-position:center;margin:0 auto;border:1px solid #3d3529;border-radius:8px;background:#050608;box-shadow:0 12px 30px #0008}
+.factory-video video:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:650px){.factory-grid{grid-template-columns:1fr}.factory-video-grid{grid-template-columns:1fr;gap:18px}.factory-video{padding:15px}.factory-video video{width:min(100%,390px);max-height:72vh}}
 </style>
 <section class="credentials" id="credentials" style="background:linear-gradient(120deg,#15130f,#0b0c11);border-top:1px solid #3b3020;border-bottom:1px solid #3b3020">
  <div class="wrap" style="display:grid;grid-template-columns:1fr minmax(240px,.8fr);gap:42px;align-items:center">
@@ -486,31 +487,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  body.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.question)));
 })();
 </script>
-<script>
-(()=> {
- const videoSection=document.querySelector('.factory-video-grid');
- if(!videoSection||!('IntersectionObserver' in window))return;
- const videos=Array.from(videoSection.querySelectorAll('video'));
- let sectionIsVisible=false;
- function syncPlayback(){
-  const shouldPlay=sectionIsVisible&&!document.hidden;
-  videos.forEach(video=>{
-   if(shouldPlay){
-    const attempt=video.play();
-    if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
-   }else{
-    video.pause();
-   }
-  });
- }
- const observer=new IntersectionObserver(entries=>{
-  sectionIsVisible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=0.15);
-  syncPlayback();
- },{threshold:[0,0.15,0.35]});
- observer.observe(videoSection);
- document.addEventListener('visibilitychange',syncPlayback);
-})();
-</script>
+<!-- Factory videos are deliberately user-started to avoid simultaneous autoplay and unnecessary mobile data use. -->
 <div class="nas-listing-modal" id="nasMatteListingDetails" role="dialog" aria-modal="true" aria-labelledby="nasMatteListingTitle" aria-hidden="true" hidden>
  <div class="nas-listing-panel">
   <button class="nas-listing-close" type="button" id="nasMatteListingClose" aria-label="Close product details">×</button>
