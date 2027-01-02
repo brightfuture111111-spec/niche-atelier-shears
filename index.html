@@ -648,6 +648,8 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
    return;
   }
   qty.removeAttribute('aria-invalid');
+  const steelSelect=document.getElementById('matteScissorSteel');
+  const otherSteel=document.getElementById('matteOtherSteel');
   if(steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
    event.preventDefault();
    otherSteel.hidden=false;
