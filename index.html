@@ -210,7 +210,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <section class="product-listings" id="catalogue" aria-labelledby="catalogue-title"><div class="wrap"><div class="head"><div class="eyebrow">Browse our products</div><h2 id="catalogue-title">Product listings</h2><p>Browse product photographs below. Select a listing to open its specifications and enquiry details.</p></div><div class="listing-rail" aria-label="Horizontally scrolling product listings">
 <button class="listing-card" type="button" id="nasMatteListingOpen" aria-haspopup="dialog" aria-controls="nasMatteListingDetails">
  <span class="listing-card-photos"><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg" alt="Matte black coated professional barber scissors — front view" loading="eager" fetchpriority="high"><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg" alt="Matte black coated professional barber scissors — reverse view" loading="eager"></span>
- <span class="listing-card-name">Matte Black Coated Barber Scissors</span><span class="listing-card-hint">Tap to view product details</span>
+ <span class="listing-card-name">Matte Black Coated Barber Scissors</span><span class="listing-card-hint">NAS Product Ref: NAS-MB-001 · Tap to view details</span>
 </button>
 </div></div></section>
 
@@ -491,7 +491,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 <div class="nas-listing-modal" id="nasMatteListingDetails" role="dialog" aria-modal="true" aria-labelledby="nasMatteListingTitle" aria-hidden="true" hidden>
  <div class="nas-listing-panel">
   <button class="nas-listing-close" type="button" id="nasMatteListingClose" aria-label="Close product details">×</button>
-  <div class="eyebrow">NAS product details</div>
+  <div class="eyebrow">NAS product details · Reference: NAS-MB-001</div>
   <h2 id="nasMatteListingTitle">Matte Black Coated Barber Scissors</h2>
   <div class="nas-listing-detail-photos">
    <figure><img src="WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg" alt="Matte black coated professional barber scissors — front view" loading="lazy"><figcaption>Front view · Tap to enlarge</figcaption></figure>
@@ -591,7 +591,7 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
   const otherSteelValue=(otherSteel.value||'').trim();
   const isOtherSteel=steel==='Other steel grade';
    const nl=String.fromCharCode(10);
-   const productDetails='*PRODUCT: MATTE BLACK COATED PROFESSIONAL BARBER SCISSORS*';
+   const productDetails='*NAS PRODUCT REF: NAS-MB-001*'+nl+'*PRODUCT: MATTE BLACK COATED PROFESSIONAL BARBER SCISSORS*';
    const selectedOptions=nl+'Order details:'+nl+'• Preferred size: '+size+nl+'• Preferred steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
    const automatic=productDetails+nl+nl+'Hello Niche Atelier Shears,'+nl+nl+'I would like to request a quotation for this product.'+selectedOptions+nl+'• Required quantity: '+quantity+' pieces.'+nl+nl+'Please share your best price, availability and shipping details.'+nl+nl+'Thank you.';
    const own=(custom.value||'').trim();
