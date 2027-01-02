@@ -505,21 +505,9 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
    <li><strong>Wholesale enquiries</strong>Share your required quantity, preferred size and steel grade with our team for a quotation.</li>
   </ul>
   <div class="nas-listing-enquiry"><h3>Choose your options &amp; enquire</h3><div class="product-order-box">
-<label for="matteScissorQty">Your required quantity (pieces)</label>
-<input id="matteScissorQty" type="number" min="10" step="1" value="10" inputmode="numeric" aria-describedby="matteScissorMin">
-<small id="matteScissorMin">Minimum order: 10–15 pieces. Enter 10 or more.</small>
-<small id="matteScissorQtyError" role="alert" aria-live="polite" style="display:none;color:#b42318;font-weight:600">Please enter the minimum order of 10–15 pieces (at least 10 pieces).</small>
-<fieldset class="matte-message-choice"><legend>Choose your WhatsApp message</legend><label><input type="radio" name="matteMessageMode" value="auto" checked> Use the prepared message</label><label><input type="radio" name="matteMessageMode" value="custom"> Write my own message</label><textarea id="matteCustomMessage" rows="4" placeholder="Write your message here..." aria-label="Your own WhatsApp message" hidden></textarea>
-<div id="matteCustomOptions" hidden>
-<label for="matteScissorSize">Choose your scissors size</label>
-<select id="matteScissorSize"><option value="Not selected">Select size</option><option value="6 inch">6 inch</option><option value="6.5 inch">6.5 inch</option><option value="Both 6 inch and 6.5 inch">Both sizes</option></select>
-<label for="matteScissorSteel">Choose your steel</label>
-<select id="matteScissorSteel"><option value="Not selected">Select steel option</option><option value="High-carbon steel">High-carbon steel</option><option value="410 stainless steel">410 stainless steel</option><option value="420J2 stainless steel">420J2 stainless steel</option><option value="Other steel grade">Other steel grade</option></select>
-<label for="matteOtherSteel">Tell us which steel grade you want</label>
-<input id="matteOtherSteel" type="text" maxlength="160" placeholder="Enter your preferred steel grade..." autocomplete="off" hidden>
-</div></fieldset>
-<a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-<small class="matte-wa-note">This opens a direct chat with Niche Atelier Shears (+92 342 6201706) with your enquiry message ready. The product name is included for easy reference.</small>
+<p style="margin:0 0 12px;color:#c5c0b7;font-size:13px">Your WhatsApp message will start with this product reference. Add your message after the blank space in WhatsApp.</p>
+<a class="btn primary matte-whatsapp-cta" id="matteScissorWhatsApp" href="https://wa.me/923426201706?text=PRODUCT%3A%20NAS-MB-001%0A%0A" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+<small class="matte-wa-note">Prefilled message: PRODUCT: NAS-MB-001, followed by a blank space for your message.</small>
 </div></div>
  </div>
 </div>
@@ -569,75 +557,5 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
 (()=>{const form=document.getElementById('nasEnquiryForm');if(!form)return;form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form);const subject=encodeURIComponent('NAS Website Enquiry — '+data.get('interest'));const body=encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\nCountry: '+(data.get('country')||'Not provided')+'\nEnquiry type: '+data.get('interest')+'\n\nMessage:\n'+data.get('message'));window.location.href='mailto:brightfuture111111@gmail.com?subject='+subject+'&body='+body;});})();
 </script>
 
-<script>
-(function(){
- const qty=document.getElementById('matteScissorQty');
- const link=document.getElementById('matteScissorWhatsApp');
- if(!qty||!link)return;
- const phone='923426201706';
- function updateWhatsAppLink(){
-  const mode=document.querySelector('input[name="matteMessageMode"]:checked');
-  const custom=document.getElementById('matteCustomMessage');
-  const isCustom=!!(mode&&mode.value==='custom');
-  const options=document.getElementById('matteCustomOptions');
-  const quantityError=document.getElementById('matteScissorQtyError');
-  const raw=qty.value.trim()===''?NaN:Number(qty.value);
-  const validQuantity=Number.isFinite(raw)&&raw>=10&&Number.isInteger(raw);
-  const quantity=validQuantity?raw:10;
-  quantityError.style.display=(!isCustom&&!validQuantity)?'block':'none';
-  const size=document.getElementById('matteScissorSize').value;
-  const steel=document.getElementById('matteScissorSteel').value;
-  const otherSteel=document.getElementById('matteOtherSteel');
-  const otherSteelValue=(otherSteel.value||'').trim();
-  const isOtherSteel=steel==='Other steel grade';
-   const nl=String.fromCharCode(10);
-   const productDetails='*NAS PRODUCT REF: NAS-MB-001*'+nl+'*PRODUCT: MATTE BLACK COATED PROFESSIONAL BARBER SCISSORS*';
-   const selectedOptions=nl+'Order details:'+nl+'• Preferred size: '+size+nl+'• Preferred steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
-   const automatic=productDetails+nl+nl+'Hello Niche Atelier Shears,'+nl+nl+'I would like to request a quotation for this product.'+selectedOptions+nl+'• Required quantity: '+quantity+' pieces.'+nl+nl+'Please share your best price, availability and shipping details.'+nl+nl+'Thank you.';
-   const own=(custom.value||'').trim();
-   const message=isCustom?productDetails+nl+nl+(own||'Hello Niche Atelier Shears, I would like to enquire about this product.'):automatic;
-  link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
-  link.dataset.shareMessage=message;
-  custom.hidden=!isCustom;
-  options.hidden=isCustom;
-  otherSteel.hidden=true;
-  otherSteel.required=false;
- }
- qty.addEventListener('input',updateWhatsAppLink);
- document.querySelectorAll('input[name="matteMessageMode"]').forEach(function(option){option.addEventListener('change',updateWhatsAppLink);});
- document.getElementById('matteCustomMessage').addEventListener('input',updateWhatsAppLink);
- document.getElementById('matteScissorSteel').addEventListener('change',updateWhatsAppLink);
- document.getElementById('matteOtherSteel').addEventListener('input',updateWhatsAppLink);
- qty.addEventListener('change',updateWhatsAppLink);
- link.addEventListener('click',function(event){
-  const mode=document.querySelector('input[name="matteMessageMode"]:checked');
-  const isCustom=!!(mode&&mode.value==='custom');
-  if(isCustom)return;
-  const enteredQuantity=qty.value.trim()===''?NaN:Number(qty.value);
-  if(!Number.isFinite(enteredQuantity)||enteredQuantity<10||!Number.isInteger(enteredQuantity)){
-   event.preventDefault();
-   const quantityError=document.getElementById('matteScissorQtyError');
-   quantityError.textContent='Please enter the minimum order of 10–15 pieces (at least 10 pieces).';
-   quantityError.style.display='block';
-   qty.setAttribute('aria-invalid','true');
-   qty.focus();
-   return;
-  }
-  qty.removeAttribute('aria-invalid');
-  const steelSelect=document.getElementById('matteScissorSteel');
-  const otherSteel=document.getElementById('matteOtherSteel');
-  if(steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
-   event.preventDefault();
-   otherSteel.hidden=false;
-   otherSteel.required=true;
-   otherSteel.setCustomValidity('Please enter your preferred steel grade.');
-   otherSteel.reportValidity();
-   otherSteel.focus();
-   return;
-  }
-  otherSteel.setCustomValidity('');
- });
- updateWhatsAppLink();
-})();
-</script>
+
 </body></html>
