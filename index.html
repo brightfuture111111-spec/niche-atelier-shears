@@ -601,31 +601,31 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  const front='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM.jpeg';
  const reverse='https://brightfuture111111-spec.github.io/niche-atelier-shears/WhatsApp%20Image%202026-12-30%20at%2011.47.50%20AM%20(1).jpeg';
  function updateWhatsAppLink(){
-  const raw=qty.value.trim()===''?NaN:Number(qty.value);
-  const validQuantity=Number.isFinite(raw)&&raw>=10&&Number.isInteger(raw);
-  const quantity=validQuantity?raw:10;
-  const quantityError=document.getElementById('matteScissorQtyError');
-  quantityError.style.display=validQuantity?'none':'block';
   const mode=document.querySelector('input[name="matteMessageMode"]:checked');
   const custom=document.getElementById('matteCustomMessage');
   const isCustom=!!(mode&&mode.value==='custom');
   const options=document.getElementById('matteCustomOptions');
+  const quantityError=document.getElementById('matteScissorQtyError');
+  const raw=qty.value.trim()===''?NaN:Number(qty.value);
+  const validQuantity=Number.isFinite(raw)&&raw>=10&&Number.isInteger(raw);
+  const quantity=validQuantity?raw:10;
+  quantityError.style.display=(!isCustom&&!validQuantity)?'block':'none';
   const size=document.getElementById('matteScissorSize').value;
   const steel=document.getElementById('matteScissorSteel').value;
   const otherSteel=document.getElementById('matteOtherSteel');
   const otherSteelValue=(otherSteel.value||'').trim();
   const isOtherSteel=steel==='Other steel grade';
-  const details='\n\nProduct: Matte Black Coated Professional Barber Scissors\nRequired quantity: '+quantity+' pieces.\nProduct photos (front and reverse):\n'+front+'\n'+reverse;
-  const selectedOptions='\nSelected size: '+size+'.\nSelected steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
-  const automatic='Hello Niche Atelier Shears, I am interested in your Matte Black Coated Professional Barber Scissors.'+selectedOptions+details+'\n\nPlease share the price, availability, quotation and shipping details.';
+  const productDetails='\\n\\nProduct: Matte Black Coated Professional Barber Scissors.\\nProduct photos (front and reverse):\\n'+front+'\\n'+reverse;
+  const selectedOptions='\\nSelected size: '+size+'.\\nSelected steel: '+(isOtherSteel?(otherSteelValue||'Other steel grade — details to be provided'):steel)+'.';
+  const automatic='Hello Niche Atelier Shears, I am interested in your Matte Black Coated Professional Barber Scissors.'+selectedOptions+'\\nRequired quantity: '+quantity+' pieces.'+productDetails+'\\n\\nPlease share the price, availability, quotation and shipping details.';
   const own=(custom.value||'').trim();
-  const message=isCustom?(own||'Hello, I would like to enquire about this scissors model.')+selectedOptions+details:automatic;
+  const message=isCustom?(own||'Hello, I would like to enquire about this scissors model.')+productDetails:automatic;
   link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
   link.dataset.shareMessage=message;
   custom.hidden=!isCustom;
-  options.hidden=false;
-  otherSteel.hidden=!(isCustom&&isOtherSteel);
-  otherSteel.required=!!(isCustom&&isOtherSteel);
+  options.hidden=isCustom;
+  otherSteel.hidden=true;
+  otherSteel.required=false;
  }
  qty.addEventListener('input',updateWhatsAppLink);
  document.querySelectorAll('input[name="matteMessageMode"]').forEach(function(option){option.addEventListener('change',updateWhatsAppLink);});
@@ -634,28 +634,32 @@ section{padding:94px 0}.head{max-width:700px;margin-bottom:42px}.head h2,.about 
  document.getElementById('matteOtherSteel').addEventListener('input',updateWhatsAppLink);
  qty.addEventListener('change',updateWhatsAppLink);
  link.addEventListener('click',async function(event){
-  const enteredQuantity=qty.value.trim()===''?NaN:Number(qty.value);
-  if(!Number.isFinite(enteredQuantity)||enteredQuantity<10||!Number.isInteger(enteredQuantity)){
-   event.preventDefault();
-   const quantityError=document.getElementById('matteScissorQtyError');
-   quantityError.textContent='Please enter the minimum order of 10–15 pieces (at least 10 pieces).';
-   quantityError.style.display='block';
-   qty.setAttribute('aria-invalid','true');
-   qty.focus();
-   return;
-  }
-  qty.removeAttribute('aria-invalid');
-  const steelSelect=document.getElementById('matteScissorSteel');
-  const otherSteel=document.getElementById('matteOtherSteel');
   const mode=document.querySelector('input[name="matteMessageMode"]:checked');
-  if(mode&&mode.value==='custom'&&steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
-   event.preventDefault();
-   otherSteel.hidden=false;
-   otherSteel.required=true;
-   otherSteel.setCustomValidity('Please enter your preferred steel grade.');
-   otherSteel.reportValidity();
-   otherSteel.focus();
-   return;
+  const isCustom=!!(mode&&mode.value==='custom');
+  if(!isCustom){
+   const enteredQuantity=qty.value.trim()===''?NaN:Number(qty.value);
+   if(!Number.isFinite(enteredQuantity)||enteredQuantity<10||!Number.isInteger(enteredQuantity)){
+    event.preventDefault();
+    const quantityError=document.getElementById('matteScissorQtyError');
+    quantityError.textContent='Please enter the minimum order of 10–15 pieces (at least 10 pieces).';
+    quantityError.style.display='block';
+    qty.setAttribute('aria-invalid','true');
+    qty.focus();
+    return;
+   }
+   qty.removeAttribute('aria-invalid');
+   const steelSelect=document.getElementById('matteScissorSteel');
+   const otherSteel=document.getElementById('matteOtherSteel');
+   if(steelSelect.value==='Other steel grade'&&!otherSteel.value.trim()){
+    event.preventDefault();
+    otherSteel.hidden=false;
+    otherSteel.required=true;
+    otherSteel.setCustomValidity('Please enter your preferred steel grade.');
+    otherSteel.reportValidity();
+    otherSteel.focus();
+    return;
+   }
+   otherSteel.setCustomValidity('');
   }
   otherSteel.setCustomValidity('');
   if(!navigator.share||!navigator.canShare||!window.File){
